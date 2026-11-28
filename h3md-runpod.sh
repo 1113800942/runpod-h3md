@@ -138,6 +138,8 @@ EOF
     echo "loras|H3-Licon-VBVR-I2V.safetensors|$HF/LiconStudio/Minimax-H3-VBVR/resolve/main/H3-Licon-VBVR-I2V.safetensors|149238584"
     echo "loras|h3-realism-people-t2v-i2v-r2v.safetensors|$HF/fal/MiniMax-H3-Realism-People-LoRA/resolve/main/h3-realism-people-t2v-i2v-r2v.safetensors|131229656"
     echo "loras|minimax_h3_lms_v1.0_r64.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/minimax_h3_lms_v1.0_r64.safetensors|1239664536"
+    echo "loras|Bunny_weapon_combatV1.safetensors|$HF/JOKER141/MiniMax-H3-Weapon-Combat-LoRA/resolve/main/Bunny_weapon_combatV1.safetensors|155110272"
+    echo "loras|H3_Fight_Flow_V1.safetensors|$HF/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA/resolve/main/H3_Fight_Flow_V1.safetensors|155110296"
   fi
   if [ "$H3MD_MOTION_COPY" = "1" ]; then
     echo "loras|minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors|126417912"
