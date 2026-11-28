@@ -21,10 +21,10 @@ No Runpod account yet? See **New to Runpod?** at the bottom first.
 ## First video
 
 1. In ComfyUI press **W** (Workflows) and open **H3MD Director simple**. A fresh ComfyUI starts on an empty canvas, so this step is needed.
-2. Download the demo plan to your computer: [H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip](https://github.com/1113800942/runpod-h3md/raw/main/demo/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip) (one 12 s shot with its picture and music).
+2. Download the demo plan to your computer: [H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip](https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.6/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip) (one 12 s shot with its picture and music).
 3. On the **H3MD Director** node click **Import plan...** -> pick the zip -> **Plan only** -> **Run**.
 
-**Plan only** puts the demo's shot, picture and music into the workflow you already have open. (The package was made with H3MD 0.6.6.)
+**Plan only** puts the demo's shot, picture and music into the workflow you already have open. *Plan + all settings* opens the package's own copy of the same 0.6.6 workflow in a new tab; both work.
 
 Measured on an RTX 4090 pod (2026-11-28, H3MD 0.6.6): models ready 4.5 minutes after the pod started; this 12 s clip (704x1280, with audio) rendered in about 9 minutes.
 

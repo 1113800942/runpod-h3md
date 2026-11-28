@@ -33,7 +33,7 @@ LOG=/workspace/h3md-setup.log
 H3MD_REPO=https://github.com/1113800942/comfy-h3md-director
 H3MD_DIR_NAME=ComfyUI-H3MD-Director
 CLIPPROJ_REPO=https://github.com/nicolab28/ComfyUI-ClipProj
-DEMO_PLAN_URL=https://github.com/1113800942/runpod-h3md/raw/main/demo/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip
+DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.6/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip
 
 H3MD_REF="${H3MD_REF:-main}"
 H3MD_UPDATE="${H3MD_UPDATE:-0}"
