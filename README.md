@@ -34,6 +34,7 @@ Nothing else to set. To write your own shots, use the prompt guide that ships wi
 |---|---|---|
 | `COMFYUI_PASSWORD` | - | **Required**, 12+ characters |
 | `H3MD_TEXT_ENCODER` | `32b` | `32b` follows prompts best. `4b` saves 10+ GB of VRAM (also installs ComfyUI-ClipProj; switch the encoder inside the workflow's *Models & speed* subgraph). `both` downloads both |
+| `H3MD_EXTRA_NODES` | `1` | Small node packs the example workflow uses: rgthree-comfy, ComfyUI-YCNodes-MiniMax-H3, ComfyUI-VOSR2 |
 | `H3MD_STYLE_LORAS` | `1` | LoRAs used by the Control Panel style buttons |
 | `H3MD_MOTION_COPY` | `0` | `1` also downloads the TARA motion-copy LoRA (install ComfyUI-BFSNodes from the Extensions manager) |
 | `H3MD_FACE_REFINE` | `0` | `1` also downloads SAM 3.1 for face refine (the refine node pack is installed from the Extensions manager) |

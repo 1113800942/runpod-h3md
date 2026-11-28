@@ -15,6 +15,8 @@
 # Switches (template environment variables):
 #   H3MD_REF           branch or tag of H3MD to install            (default: main)
 #   H3MD_UPDATE        1 = git pull H3MD on every start            (default: 0)
+#   H3MD_EXTRA_NODES   1 = the small node packs the example workflow uses
+#                      (rgthree, YCNodes-MiniMax-H3, VOSR2; no pip installs) (default: 1)
 #   H3MD_TEXT_ENCODER  32b | 4b | both                             (default: 32b)
 #   H3MD_STYLE_LORAS   1 = LoRAs used by the Control Panel styles  (default: 1)
 #   H3MD_MOTION_COPY   1 = TARA motion-copy LoRA                   (default: 0)
@@ -35,6 +37,7 @@ DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/downloa
 
 H3MD_REF="${H3MD_REF:-main}"
 H3MD_UPDATE="${H3MD_UPDATE:-0}"
+H3MD_EXTRA_NODES="${H3MD_EXTRA_NODES:-1}"
 H3MD_TEXT_ENCODER="${H3MD_TEXT_ENCODER:-32b}"
 H3MD_STYLE_LORAS="${H3MD_STYLE_LORAS:-1}"
 H3MD_MOTION_COPY="${H3MD_MOTION_COPY:-0}"
@@ -86,6 +89,12 @@ install_pack() {  # install_pack <repo url> <folder name> [ref]
 
 say "start - H3MD ref=$H3MD_REF text_encoder=$H3MD_TEXT_ENCODER style_loras=$H3MD_STYLE_LORAS motion_copy=$H3MD_MOTION_COPY face_refine=$H3MD_FACE_REFINE"
 install_pack "$H3MD_REPO" "$H3MD_DIR_NAME" "$H3MD_REF"
+# Node packs that "H3MD Director simple" references. None of them needs a pip install.
+if [ "$H3MD_EXTRA_NODES" = "1" ]; then
+  install_pack https://github.com/rgthree/rgthree-comfy "rgthree-comfy"
+  install_pack https://github.com/yichengup/ComfyUI-YCNodes-MiniMax-H3 "ComfyUI-YCNodes-MiniMax-H3"
+  install_pack https://github.com/ylchen333/ComfyUI-VOSR2 "ComfyUI-VOSR2"
+fi
 case "$H3MD_TEXT_ENCODER" in
   4b|both) install_pack "$CLIPPROJ_REPO" "ComfyUI-ClipProj" ;;
 esac
@@ -132,7 +141,7 @@ fetch() {  # fetch <url> <destination file>
   if [ -n "${HF_TOKEN:-}" ] && [ "${url#"$HF"}" != "$url" ]; then
     curl -fsSL -C - --retry 5 --retry-delay 5 -H "Authorization: Bearer $HF_TOKEN" -o "$dst" "$url" </dev/null
   elif command -v aria2c >/dev/null 2>&1; then
-    aria2c -c -x16 -s16 -k1M --console-log-level=warn --summary-interval=60 \
+    aria2c -c -x16 -s16 -k1M --console-log-level=warn --summary-interval=30 --show-console-readout=false \
       -d "$(dirname "$dst")" -o "$(basename "$dst")" "$url" </dev/null
   else
     curl -fsSL -C - --retry 5 --retry-delay 5 -o "$dst" "$url" </dev/null
