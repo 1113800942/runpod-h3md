@@ -6,6 +6,8 @@ Free and open source (AGPL-3.0). Author: YJ - [GitHub](https://github.com/111380
 
 ## Deploy
 
+No Runpod account yet? See **New to Runpod?** at the bottom first.
+
 1. **GPU**: 24 GB VRAM or more (RTX 4090, RTX 5090, or a 48 GB card). 16 GB is the minimum H3MD supports.
 2. **Set a password**: in *Environment Variables* fill in `COMFYUI_PASSWORD` with at least 12 characters. ComfyUI does not start without it.
 3. Keep the **volume at 120 GB** (the models take about 61 GB) and click **Deploy**.
@@ -56,8 +58,10 @@ Multi-person swap needs ComfyUI-Viggle-Remake and its model; see the H3MD README
 
 ## New to Runpod?
 
-Sign up with this referral link and we both get bonus credits after your first $10 top-up: https://runpod.io?ref=l0on1mra
+Create your account with this referral link **before** you deploy, and choose **Sign in with Google** (Runpod only counts referrals for Google sign-ups): https://runpod.io?ref=l0on1mra
+
+After your first $10 top-up we both get bonus credits from Runpod (usually $5). It costs you nothing and supports H3MD's development.
 
 ---
 
-**中文**：这是 H3MD 导演台的 Runpod 一键模板。选 24 GB 以上显卡，在环境变量里填 `COMFYUI_PASSWORD`（至少 12 位），硬盘保持 120 GB，点 Deploy。日志出现 `ALL MODELS READY` 后打开 8188 端口，载入工作流 "H3MD Director simple"，在导演台点 Import plan 导入示例计划包就能跑。用完请关机，开着机器就一直计费。
+**中文**：这是 H3MD 导演台的 Runpod 一键模板。选 24 GB 以上显卡，在环境变量里填 `COMFYUI_PASSWORD`（至少 12 位），硬盘保持 120 GB，点 Deploy。日志出现 `ALL MODELS READY` 后打开 8188 端口，载入工作流 "H3MD Director simple"，在导演台点 Import plan 导入示例计划包就能跑。用完请关机，开着机器就一直计费。还没有 Runpod 账号的话，请先用这个推荐链接、选 Google 登录注册：https://runpod.io?ref=l0on1mra
