@@ -15,13 +15,13 @@
 # Switches (template environment variables):
 #   H3MD_REF           branch or tag of H3MD to install            (default: main)
 #   H3MD_UPDATE        1 = git pull H3MD on every start            (default: 0)
-#   H3MD_EXTRA_NODES   1 = the small node packs the example workflow uses
-#                      (rgthree, YCNodes-MiniMax-H3, VOSR2; no pip installs) (default: 1)
 #   H3MD_TEXT_ENCODER  32b | 4b | both                             (default: 32b)
-#   H3MD_STYLE_LORAS   1 = LoRAs used by the Control Panel styles  (default: 1)
+#   H3MD_STYLE_LORAS   1 = optional LoRAs the Control Panel recommends (default: 1)
 #   H3MD_MOTION_COPY   1 = TARA motion-copy LoRA                   (default: 0)
 #   H3MD_FACE_REFINE   1 = SAM 3.1 for face refine                 (default: 0)
 #   H3MD_SKIP_MODELS   1 = install the nodes only                  (default: 0)
+#   COMFYUI_PASSWORD   ComfyUI login password, 12+ characters. Not set = one is made and
+#                      printed in this log.
 #   HF_TOKEN           optional Hugging Face token (higher rate limits)
 #
 # AGPL-3.0-or-later, same as H3MD Director. https://github.com/1113800942/comfy-h3md-director
@@ -37,7 +37,6 @@ DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/downloa
 
 H3MD_REF="${H3MD_REF:-main}"
 H3MD_UPDATE="${H3MD_UPDATE:-0}"
-H3MD_EXTRA_NODES="${H3MD_EXTRA_NODES:-1}"
 H3MD_TEXT_ENCODER="${H3MD_TEXT_ENCODER:-32b}"
 H3MD_STYLE_LORAS="${H3MD_STYLE_LORAS:-1}"
 H3MD_MOTION_COPY="${H3MD_MOTION_COPY:-0}"
@@ -48,6 +47,22 @@ HF=https://huggingface.co
 
 mkdir -p /workspace
 say() { echo "[h3md] $(date -u +%H:%M:%S) $*" | tee -a "$LOG"; }
+
+# ---------------------------------------------------------------- 0. password
+# The image starts ComfyUI only when COMFYUI_PASSWORD has 12+ characters. If the pod was deployed
+# without one, make one, hand it to /start.sh through /tmp/h3md.env (the template's start command
+# sources it) and show it here: this log is visible to the pod's owner only.
+if [ "${#COMFYUI_PASSWORD}" -lt 12 ] 2>/dev/null || [ -z "${COMFYUI_PASSWORD:-}" ]; then
+  if [ -s /workspace/h3md-password.txt ]; then
+    GEN_PW="$(head -n1 /workspace/h3md-password.txt)"
+  else
+    GEN_PW="h3md-$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' | cut -c1-20)"
+    ( umask 077; echo "$GEN_PW" > /workspace/h3md-password.txt )
+  fi
+  printf 'export COMFYUI_PASSWORD=%s\n' "$GEN_PW" > /tmp/h3md.env
+  say "No COMFYUI_PASSWORD was set (or it was shorter than 12 characters), so one was made for this pod."
+  say "ComfyUI login: any user name, password: $GEN_PW   (also in /workspace/h3md-password.txt)"
+fi
 
 # ---------------------------------------------------------------- 1. nodes
 # First boot: /workspace has no ComfyUI yet and /start.sh will copy the baked
@@ -64,7 +79,8 @@ install_pack() {  # install_pack <repo url> <folder name> [ref]
   if [ -d "$dst/.git" ]; then
     if [ "$H3MD_UPDATE" = "1" ]; then
       say "updating $name"
-      git -C "$dst" pull --ff-only </dev/null >>"$LOG" 2>&1 || say "WARNING: could not update $name, keeping the installed copy"
+      { git -C "$dst" fetch --depth 1 origin "${ref:-HEAD}" && git -C "$dst" reset --hard FETCH_HEAD; } </dev/null >>"$LOG" 2>&1 \
+        || say "WARNING: could not update $name, keeping the installed copy"
     else
       say "$name already installed"
     fi
@@ -89,12 +105,6 @@ install_pack() {  # install_pack <repo url> <folder name> [ref]
 
 say "start - H3MD ref=$H3MD_REF text_encoder=$H3MD_TEXT_ENCODER style_loras=$H3MD_STYLE_LORAS motion_copy=$H3MD_MOTION_COPY face_refine=$H3MD_FACE_REFINE"
 install_pack "$H3MD_REPO" "$H3MD_DIR_NAME" "$H3MD_REF"
-# Node packs that "H3MD Director simple" references. None of them needs a pip install.
-if [ "$H3MD_EXTRA_NODES" = "1" ]; then
-  install_pack https://github.com/rgthree/rgthree-comfy "rgthree-comfy"
-  install_pack https://github.com/yichengup/ComfyUI-YCNodes-MiniMax-H3 "ComfyUI-YCNodes-MiniMax-H3"
-  install_pack https://github.com/ylchen333/ComfyUI-VOSR2 "ComfyUI-VOSR2"
-fi
 case "$H3MD_TEXT_ENCODER" in
   4b|both) install_pack "$CLIPPROJ_REPO" "ComfyUI-ClipProj" ;;
 esac
@@ -109,7 +119,6 @@ vae|minimax_h3_audio_vae_fp32.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/
 loras|minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors|$HF/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors|1956193000
 latent_upscale_models|h3_upscaler_lms_v0.1_fp32.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/latent_upscaler/h3_upscaler_lms_v0.1_fp32.safetensors|1381153616
 model_patches|minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors|2296635360
-ultralytics/bbox|face_yolov8n_v2.pt|$HF/Bingsu/adetailer/resolve/main/face_yolov8n_v2.pt|6239036
 EOF
   case "$H3MD_TEXT_ENCODER" in
     32b|both) echo "text_encoders|qwen3vl_32b_minimax_h3_int8_convrot.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors|27141342152" ;;
@@ -121,9 +130,13 @@ EOF
       ;;
   esac
   if [ "$H3MD_STYLE_LORAS" = "1" ]; then
-    echo "loras|minimax_h3_lms_v1.0_r64_r.safetensors|$HF/RunningHubAI/rh-minimax-h3-lms-v1.0-r64-lora/resolve/main/minimax_h3_lms_v1.0_r64_r.safetensors|1239664652"
+    # Optional LoRAs recommended by the Control Panel (official file names). H3MD skips any that are
+    # missing. The Enhancer LoRA is on Civitai only (civitai.com/models/3025511) and is not fetched here.
     echo "loras|H3_Combat_V2.safetensors|$HF/JOKER141/MiniMax-H3-Combat-Base-V2/resolve/main/H3_Combat_V2.safetensors|155110280"
-    echo "loras|H3 Motion_Repair_V2.safetensors|$HF/JOKER141/MiniMax-H3-General-Motion-Continuity-Repair/resolve/main/Motion_Repair_V2.safetensors|155110272"
+    echo "loras|Motion_Repair_V2.safetensors|$HF/JOKER141/MiniMax-H3-General-Motion-Continuity-Repair/resolve/main/Motion_Repair_V2.safetensors|155110272"
+    echo "loras|H3-Licon-VBVR-I2V.safetensors|$HF/LiconStudio/Minimax-H3-VBVR/resolve/main/H3-Licon-VBVR-I2V.safetensors|149238584"
+    echo "loras|h3-realism-people-t2v-i2v-r2v.safetensors|$HF/fal/MiniMax-H3-Realism-People-LoRA/resolve/main/h3-realism-people-t2v-i2v-r2v.safetensors|131229656"
+    echo "loras|minimax_h3_lms_v1.0_r64.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/minimax_h3_lms_v1.0_r64.safetensors|1239664536"
   fi
   if [ "$H3MD_MOTION_COPY" = "1" ]; then
     echo "loras|minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors|126417912"

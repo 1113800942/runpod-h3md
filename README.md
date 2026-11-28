@@ -9,12 +9,12 @@ Free and open source (AGPL-3.0). Author: YJ - [GitHub](https://github.com/111380
 No Runpod account yet? See **New to Runpod?** at the bottom first.
 
 1. **GPU**: 24 GB VRAM or more (RTX 4090, RTX 5090, or a 48 GB card). 16 GB is the minimum H3MD supports.
-2. **Set a password**: in *Environment Variables* fill in `COMFYUI_PASSWORD` with at least 12 characters. ComfyUI does not start without it.
+2. **Password** (optional): add `COMFYUI_PASSWORD` (12+ characters) under *Environment Variables*. If you skip it, a password is made for you and printed in the pod's **Logs** (`[h3md] ... ComfyUI login`).
 3. Keep the **volume at 120 GB** (the models take about 61 GB) and click **Deploy**.
 4. Open **Logs** and wait for these two lines:
    - `ComfyUI is READY on port 8188` - the interface is up;
    - `[h3md] ... ALL MODELS READY` - the models are in place. <!-- TEST: measured time goes here -->
-5. **Connect -> port 8188**. Any username, password = your `COMFYUI_PASSWORD`.
+5. **Connect -> port 8188**. Any user name; password = your `COMFYUI_PASSWORD` or the one from the Logs.
 
 ## First video
 
@@ -32,10 +32,9 @@ Nothing else to set. To write your own shots, use the prompt guide that ships wi
 
 | Variable | Default | What it does |
 |---|---|---|
-| `COMFYUI_PASSWORD` | - | **Required**, 12+ characters |
+| `COMFYUI_PASSWORD` | made for you | ComfyUI login password, 12+ characters. Not set: one is made and printed in the Logs |
 | `H3MD_TEXT_ENCODER` | `32b` | `32b` follows prompts best. `4b` saves 10+ GB of VRAM (also installs ComfyUI-ClipProj; switch the encoder inside the workflow's *Models & speed* subgraph). `both` downloads both |
-| `H3MD_EXTRA_NODES` | `1` | Small node packs the example workflow uses: rgthree-comfy, ComfyUI-YCNodes-MiniMax-H3, ComfyUI-VOSR2 |
-| `H3MD_STYLE_LORAS` | `1` | LoRAs used by the Control Panel style buttons |
+| `H3MD_STYLE_LORAS` | `1` | Optional LoRAs the Control Panel recommends (H3MD skips any that are missing) |
 | `H3MD_MOTION_COPY` | `0` | `1` also downloads the TARA motion-copy LoRA (install ComfyUI-BFSNodes from the Extensions manager) |
 | `H3MD_FACE_REFINE` | `0` | `1` also downloads SAM 3.1 for face refine (the refine node pack is installed from the Extensions manager) |
 | `H3MD_UPDATE` | `0` | `1` updates H3MD to the newest version on every start |
@@ -52,7 +51,7 @@ Multi-person swap needs ComfyUI-Viggle-Remake and its model; see the H3MD README
 
 ## Trouble?
 
-- **ComfyUI page does not open**: `COMFYUI_PASSWORD` is missing or shorter than 12 characters. Edit the pod, set it, restart.
+- **Asked for a password**: any user name; the password is your `COMFYUI_PASSWORD`, or the one printed in the Logs after `[h3md] ... ComfyUI login`.
 - **Red nodes / missing models**: the download is still running - wait for `ALL MODELS READY`, then press `R` in ComfyUI.
 - **Not enough disk space** in the log: redeploy with a 120 GB volume.
 - Anything else: on the Director click **Report**, and attach the zip to a [GitHub issue](https://github.com/1113800942/comfy-h3md-director/issues).
