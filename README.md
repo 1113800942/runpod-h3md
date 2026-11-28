@@ -10,19 +10,23 @@ No Runpod account yet? See **New to Runpod?** at the bottom first.
 
 1. **GPU**: 24 GB VRAM or more (RTX 4090, RTX 5090, or a 48 GB card). 16 GB is the minimum H3MD supports.
 2. **Password** (optional): add `COMFYUI_PASSWORD` (12+ characters) under *Environment Variables*. If you skip it, a password is made for you and printed in the pod's **Logs** (`[h3md] ... ComfyUI login`).
-3. Keep the **volume at 120 GB** (the models take about 61 GB) and click **Deploy**.
+3. Keep the **volume at 120 GB** (the models take about 58 GB) and click **Deploy**.
 4. Open **Logs** and wait for these two lines:
    - `ComfyUI is READY on port 8188` - the interface is up;
-   - `[h3md] ... ALL MODELS READY` - the models are in place. <!-- TEST: measured time goes here -->
+   - `[h3md] ... ALL MODELS READY` - the models are in place. About 5 minutes.
 5. **Connect -> port 8188**. Any user name; password = your `COMFYUI_PASSWORD` or the one from the Logs.
 
 ## First video
 
-1. In ComfyUI open the workflow **H3MD Director simple** (Workflows panel, or Templates -> ComfyUI-H3MD-Director).
-2. Download the demo plan to your computer: [H3MD_demo_bluedress_seg1.zip](https://github.com/1113800942/comfy-h3md-director/releases/download/0.2.0/H3MD_demo_bluedress_seg1.zip) (one 12 s shot: picture, music and all settings).
-3. On the **H3MD Director** node click **Import plan...** -> pick the zip -> **Plan + all settings** -> **Run**.
+1. In ComfyUI press **W** (Workflows) and open **H3MD Director simple**. A fresh ComfyUI starts on an empty canvas, so this step is needed.
+2. Download the demo plan to your computer: [H3MD_demo_bluedress_seg1.zip](https://github.com/1113800942/comfy-h3md-director/releases/download/0.2.0/H3MD_demo_bluedress_seg1.zip) (one 12 s shot with its picture and music).
+3. On the **H3MD Director** node click **Import plan...** -> pick the zip -> **Plan only** -> **Run**.
 
-Nothing else to set. To write your own shots, use the prompt guide that ships with H3MD: `custom_nodes/ComfyUI-H3MD-Director/skills/h3md-prompt/SKILL.md` (paste it into any chat AI).
+Choose **Plan only**: this package was saved with an older H3MD, and *Plan + all settings* would open its old workflow instead of this one.
+
+Measured on an RTX 4090 pod (2026-11-28, H3MD 0.6.6): models ready 4.5 minutes after the pod started; this 12 s clip (704x1280, with audio) rendered in about 9 minutes.
+
+To write your own shots, use the prompt guide that ships with H3MD: `custom_nodes/ComfyUI-H3MD-Director/skills/h3md-prompt/SKILL.md` (paste it into any chat AI).
 
 ## When you are done
 
