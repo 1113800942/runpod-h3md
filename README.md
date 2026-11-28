@@ -1,10 +1,12 @@
-# H3MD Director - MiniMax H3 Long Video (One-Click)
+# H3MD Director - MiniMax H3 Long Video One-Click
 
 Make 2-3 minute MiniMax H3 videos in ComfyUI: multi-shot stories, seamless long takes, motion copy, redraw of just a few seconds. This template gives you a ready ComfyUI with **H3MD Director** installed and its models downloaded for you.
 
 Free and open source (AGPL-3.0). Author: YJ - [GitHub](https://github.com/1113800942/comfy-h3md-director) | [YouTube: YJ Lab](https://www.youtube.com/channel/UC1H4UDuSqD6M7BqLUlVy9lA) | [Civitai](https://civitai.com/user/1113800942188)
 
 ## Deploy
+
+**[Deploy this template on Runpod](https://console.runpod.io/deploy?template=z2l9rlh12s&ref=l0on1mra)** (referral link)
 
 No Runpod account yet? See **New to Runpod?** at the bottom first.
 
