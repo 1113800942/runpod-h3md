@@ -52,7 +52,8 @@ say() { echo "[h3md] $(date -u +%H:%M:%S) $*" | tee -a "$LOG"; }
 # The image starts ComfyUI only when COMFYUI_PASSWORD has 12+ characters. If the pod was deployed
 # without one, make one, hand it to /start.sh through /tmp/h3md.env (the template's start command
 # sources it) and show it here: this log is visible to the pod's owner only.
-if [ "${#COMFYUI_PASSWORD}" -lt 12 ] 2>/dev/null || [ -z "${COMFYUI_PASSWORD:-}" ]; then
+PW_NOW="${COMFYUI_PASSWORD:-}"
+if [ "${#PW_NOW}" -lt 12 ]; then
   if [ -s /workspace/h3md-password.txt ]; then
     GEN_PW="$(head -n1 /workspace/h3md-password.txt)"
   else
