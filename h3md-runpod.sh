@@ -109,6 +109,7 @@ vae|minimax_h3_audio_vae_fp32.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/
 loras|minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors|$HF/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors|1956193000
 latent_upscale_models|h3_upscaler_lms_v0.1_fp32.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/latent_upscaler/h3_upscaler_lms_v0.1_fp32.safetensors|1381153616
 model_patches|minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors|2296635360
+ultralytics/bbox|face_yolov8n_v2.pt|$HF/Bingsu/adetailer/resolve/main/face_yolov8n_v2.pt|6239036
 EOF
   case "$H3MD_TEXT_ENCODER" in
     32b|both) echo "text_encoders|qwen3vl_32b_minimax_h3_int8_convrot.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors|27141342152" ;;
