@@ -33,7 +33,7 @@ LOG=/workspace/h3md-setup.log
 H3MD_REPO=https://github.com/1113800942/comfy-h3md-director
 H3MD_DIR_NAME=ComfyUI-H3MD-Director
 CLIPPROJ_REPO=https://github.com/nicolab28/ComfyUI-ClipProj
-DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/download/0.2.0/H3MD_demo_bluedress_seg1.zip
+DEMO_PLAN_URL=https://github.com/1113800942/runpod-h3md/raw/main/demo/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip
 
 H3MD_REF="${H3MD_REF:-main}"
 H3MD_UPDATE="${H3MD_UPDATE:-0}"
@@ -182,9 +182,9 @@ models_job() {
       "$COMFY/user/default/workflows/" 2>/dev/null || true
   fi
   mkdir -p "$COMFY/input"
-  if [ ! -s "$COMFY/input/H3MD_demo_bluedress_seg1.zip" ]; then
-    curl -fsSL --retry 5 -o "$COMFY/input/H3MD_demo_bluedress_seg1.zip" "$DEMO_PLAN_URL" </dev/null \
-      || { say "WARNING: could not download the demo plan"; rm -f "$COMFY/input/H3MD_demo_bluedress_seg1.zip"; }
+  if [ ! -s "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" ]; then
+    curl -fsSL --retry 5 -o "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" "$DEMO_PLAN_URL" </dev/null \
+      || { say "WARNING: could not download the demo plan"; rm -f "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip"; }
   fi
 
   if [ "$H3MD_SKIP_MODELS" = "1" ]; then
