@@ -41,6 +41,24 @@
 - [ ] Qwen Image 2.1 工作流文件 "Qwen2.1 image editor.json" 在用户电脑上，需要读到它才能确定模型文件名、来源和要装的节点包（含官方提示词增强器用的是什么）。
 - [ ] Qwen 开时总下载量和硬盘建议（读到工作流后算）。
 
+## 2b. Qwen 开关的来源清单（16:30 查清）
+
+工作流：用户 Civitai 版（EP07，E:\教学视频\EP07-QWEN IAMGE 2.1\qwen_image_2_1_图片编辑+官方提示词增强.json，149 333 字节 = Civitai 145.83 KB）。Civitai 下载要登录 → 文件放进本仓库，改英文名。范围：主流程 + 旁路部分（ControlNet、AnyAngle、SeedVR2、VOSR2）都下载（用户 16:22 确认）。
+
+| 工作流里的文件 | 公开来源 | 备注 |
+|---|---|---|
+| qwen-image-2.1-UC-BF16_bf16.safetensors | KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF | 那里的 BF16 是 GGUF 格式（核对过文件头）；用户本地的是从它转出来的。决定：模板用同仓库的 qwen-image-2.1-UC-int8_convrot.safetensors（7.26 GB，核心 UNETLoader 直接能读），工作流文件改指向它 |
+| qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors | craftingmod/Qwen3-VL-8B-Heretic-INT8 | 大小一致 10 979 853 342 |
+| Qwqen21 2 step lora v1.5 …v1_5.safetensors | linoyts/Qwen-Image-2.1-DMD2-2steps / pytorch_lora_weights_v1_5.safetensors | 大小一致；按工作流里的名字存盘 |
+| qwenimage-pe/pe_i2i_heretic-Q4_K_M.gguf + mmproj | pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF | |
+| qwenimage-pe/pe_t2i_heretic-Q4_K_M.gguf | pottokao/Qwen-Image-2.1-PE-T2I-Heretic-GGUF | |
+| qwen_image_2.1_vae_bf16.safetensors | Comfy-Org/Qwen-Image-2.1 | |
+| 旁路：qwen_image_2.1_bf16 / turbo_bf16 | Comfy-Org/Qwen-Image-2.1 | 各 14.2 GB —— 待定是否下载（只是备选主模型） |
+| 旁路：Qwen-Image-2.1-Fun-Controlnet-Union-ComfyUI、QI2.1_AnyAngle、SeedVR2 3b fp16 + ema_vae、VOSR2 | 待查 | |
+
+节点包（共 15 个，都要装，工作流才不出红框）：Comfyroll、Custom-Scripts、KJNodes、xiaowuapple-pixel/ComfyUI-Prompt-Enhancer（提示词增强 GGUF）、controlnet_aux、LayerStyle、T8 MultiAngle、T8 Fun-Controlnet-Union、rgthree、WAS、CRT-Nodes（计时器）、Comfy-Canvas、tl2012tl 的 TE-Speed-VOSR2 / TE-Speed-SeedVR2 / TE_MAN（文字显示、服装/姿势图库）。
+风险：controlnet_aux、LayerStyle、WAS 的 pip 依赖多，可能和官方镜像的 torch 冲突 → 装之前逐个查 requirements，有冲突先报告。
+
 ## 3. 行动计划（先全局、后单项）
 
 1. 读 Qwen 工作流 → 列出模型 / 节点包 / 许可证，检查依赖会不会和导演台冲突。
@@ -58,3 +76,4 @@
 - 2026-11-28 16:10 清单建立。
 - 2026-11-28 16:20 分支 all-in-one：完成第 2–4 步（工作流改为列表复制；装微表情包；LivePortrait 5 个权重排在下载清单最前面，几秒就到位，避免工作台首次打开时自己去下；放入 Ref Splice 和微表情工作流；新开关 H3MD_EXPRESSION 默认 1，H3MD_QWEN_IMAGE 先占位默认 0）。bash -n 通过，清单输出核对过。main 未动，模板不受影响。
 - 卡在第 1/5 步：需要读到 Qwen2.1 image editor.json。
+- 2026-11-28 16:35 Qwen 来源查清（见 2b）；还差旁路模型来源 + 15 个节点包的依赖检查。
