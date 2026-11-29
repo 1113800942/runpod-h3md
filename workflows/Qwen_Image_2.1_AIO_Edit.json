@@ -3561,162 +3561,6 @@
       "bgcolor": "#e01717"
     },
     {
-      "id": 702,
-      "type": "CostumeGallery",
-      "pos": [
-        -2030,
-        3490
-      ],
-      "size": [
-        220,
-        560
-      ],
-      "flags": {},
-      "order": 30,
-      "mode": 4,
-      "inputs": [],
-      "outputs": [
-        {
-          "label": "图像",
-          "name": "image",
-          "type": "IMAGE",
-          "links": [
-            1198,
-            1200
-          ]
-        },
-        {
-          "label": "宽度",
-          "name": "width",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "label": "高度",
-          "name": "height",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "label": "服装编号",
-          "name": "costume_id",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "label": "描述",
-          "name": "description",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "label": "英文关键词",
-          "name": "keywords_en",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "label": "服装名称",
-          "name": "costume",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "title": "Costume Gallery 服装图库",
-      "properties": {
-        "aux_id": "wangweihong/comfyui-costume-gallery",
-        "ver": "55bcf27dbdf94bf518f9dbacf52ecececdd5e5ff",
-        "Node name for S&R": "CostumeGallery"
-      },
-      "widgets_values": [
-        "PTY-0005",
-        "zh",
-        "",
-        ""
-      ],
-      "widgets_values_named": {
-        "costume_id": "PTY-0005",
-        "language": "zh",
-        "costume_browser": "",
-        "costume_preview": ""
-      }
-    },
-    {
-      "id": 703,
-      "type": "PoseGallery",
-      "pos": [
-        -2290,
-        3510
-      ],
-      "size": [
-        220,
-        540
-      ],
-      "flags": {},
-      "order": 31,
-      "mode": 4,
-      "inputs": [],
-      "outputs": [
-        {
-          "label": "图像",
-          "name": "image",
-          "type": "IMAGE",
-          "links": [
-            1197,
-            1199
-          ]
-        },
-        {
-          "label": "宽度",
-          "name": "width",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "label": "高度",
-          "name": "height",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "label": "姿态编号",
-          "name": "pose_id",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "label": "描述",
-          "name": "description",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "label": "动作",
-          "name": "action",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "title": "Pose Gallery 姿势图库",
-      "properties": {
-        "aux_id": "wangweihong/comfyui-pose-gallery",
-        "ver": "c52c0c5a3d6f33699d25d9488e8d812edd12285f",
-        "Node name for S&R": "PoseGallery"
-      },
-      "widgets_values": [
-        "full_sexy_P002_front",
-        "zh",
-        "",
-        ""
-      ],
-      "widgets_values_named": {
-        "pose_id": "full_sexy_P002_front",
-        "language": "zh",
-        "pose_browser": "",
-        "pose_preview": ""
-      }
-    },
-    {
       "id": 704,
       "type": "CR Prompt Text",
       "pos": [
@@ -4868,6 +4712,118 @@
         "cpu",
         false
       ]
+    },
+    {
+      "id": 702,
+      "type": "PoseAtlasLoader",
+      "pos": [
+        -2030,
+        3490
+      ],
+      "size": [
+        460,
+        610
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            1198,
+            1200
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "item_name",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PoseAtlasLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "8.0"
+        }
+      },
+      "widgets_values": [
+        "服饰",
+        "[服饰] 夏 / SUM-0038 连衣裙・藏青",
+        "线稿",
+        false
+      ],
+      "widgets_values_named": {
+        "collection": "服饰",
+        "pose": "[服饰] 夏 / SUM-0038 连衣裙・藏青",
+        "render": "线稿",
+        "invert_mask": false
+      }
+    },
+    {
+      "id": 703,
+      "type": "PoseAtlasLoader",
+      "pos": [
+        -2290,
+        3510
+      ],
+      "size": [
+        460,
+        610
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            1197,
+            1199
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "item_name",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PoseAtlasLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "8.0"
+        }
+      },
+      "widgets_values": [
+        "姿势",
+        "[标准全身] 站姿 / P019 站立・双臂上举伸展 / 正面",
+        "线稿",
+        false
+      ],
+      "widgets_values_named": {
+        "collection": "服饰",
+        "pose": "[服饰] 夏 / SUM-0038 连衣裙・藏青",
+        "render": "线稿",
+        "invert_mask": false
+      }
     }
   ],
   "links": [
@@ -5456,22 +5412,6 @@
       "IMAGE"
     ],
     [
-      1197,
-      703,
-      0,
-      485,
-      8,
-      "IMAGE"
-    ],
-    [
-      1198,
-      702,
-      0,
-      485,
-      9,
-      "IMAGE"
-    ],
-    [
       1102,
       571,
       0,
@@ -5509,22 +5449,6 @@
       0,
       569,
       5,
-      "IMAGE"
-    ],
-    [
-      1199,
-      703,
-      0,
-      569,
-      6,
-      "IMAGE"
-    ],
-    [
-      1200,
-      702,
-      0,
-      569,
-      7,
       "IMAGE"
     ],
     [
@@ -5597,6 +5521,38 @@
       0,
       497,
       0,
+      "IMAGE"
+    ],
+    [
+      1198,
+      702,
+      0,
+      485,
+      9,
+      "IMAGE"
+    ],
+    [
+      1200,
+      702,
+      0,
+      569,
+      7,
+      "IMAGE"
+    ],
+    [
+      1197,
+      703,
+      0,
+      485,
+      8,
+      "IMAGE"
+    ],
+    [
+      1199,
+      703,
+      0,
+      569,
+      6,
       "IMAGE"
     ]
   ],

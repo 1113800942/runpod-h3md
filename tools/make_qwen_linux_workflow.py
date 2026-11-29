@@ -4,6 +4,8 @@ Changes (user decision 2026-11-28 16:57):
   * TE-Speed-VOSR2 (Windows-only) -> official ComfyUI-VOSR2 (VOSR2ModelLoader + VOSR2Upscale), same settings
   * TE-Speed-SeedVR2 (Windows-only) -> official SeedVR2 (DiT loader + VAE loader + VideoUpscaler), still bypassed
   * TE_text_display (bypassed) removed; FancyTimerNode (CRT-Nodes, heavy deps) removed
+  * outfit / pose gallery nodes (wangweihong costume-gallery, pose-gallery) -> ComfyUI-PoseAtlas loaders
+    (user 2026-11-28 17:23), same place, same targets, still bypassed
   * main UNet unchanged (UC BF16 safetensors; the 2-step LoRA is tuned on it)
 Everything else is left exactly as it was.
 """
@@ -11,7 +13,7 @@ import copy
 import json
 import sys
 
-SRC, OUT, VOSR_EX, SEED_EX = sys.argv[1:5]
+SRC, OUT, VOSR_EX, SEED_EX, ATLAS_EX = sys.argv[1:6]
 d = json.load(open(SRC))
 nodes = {n["id"]: n for n in d["nodes"]}
 
@@ -149,6 +151,23 @@ for l in s_out:
     set_link(l, 710, 0, 497, 0, "IMAGE")
 up["outputs"][0]["links"] = s_out
 
+# ---- 3b. galleries -> PoseAtlas (costume 702, pose 703)
+for gid, typ, coll, item in ((702, "CostumeGallery", "服饰", "[服饰] 夏 / SUM-0038 连衣裙・藏青"),
+                             (703, "PoseGallery", "姿势", "[标准全身] 站姿 / P019 站立・双臂上举伸展 / 正面")):
+    g = nodes[gid]
+    assert g["type"] == typ
+    outs = list(g["outputs"][0]["links"] or [])
+    targets = [(l[0], l[3], l[4]) for l in d["links"] if l[0] in outs]
+    gmode, gpos = g.get("mode", 4), g["pos"]
+    remove_node(gid)
+    a = place(template(ATLAS_EX, "PoseAtlasLoader"), gid, g, gmode, pos=gpos)
+    a["widgets_values"] = [coll, item, "线稿", False]
+    a["outputs"][0]["links"] = [t[0] for t in targets]
+    d["nodes"].append(a); nodes[gid] = a
+    for lid, to, slot in targets:
+        set_link(lid, gid, 0, to, slot, "IMAGE")
+        nodes[to]["inputs"][slot]["link"] = lid
+
 # ---- 4. main UNet stays the author's UC BF16 safetensors (the template converts it from the public BF16 GGUF)
 assert nodes[680]["widgets_values"][0] == "qwen-image-2.1-UC-BF16_bf16.safetensors"
 
@@ -163,7 +182,7 @@ for n in d["nodes"]:
     for k, i in enumerate(n.get("inputs", [])):
         if i.get("link") is not None:
             assert any(l[0] == i["link"] for l in d["links"]), (n["type"], i["name"])
-bad = [n["type"] for n in d["nodes"] if n["type"].startswith(("TE", "Fancy"))]
+bad = [n["type"] for n in d["nodes"] if n["type"].startswith(("TE", "Fancy")) or n["type"] in ("CostumeGallery", "PoseGallery")]
 assert not bad, bad
 json.dump(d, open(OUT, "w"), ensure_ascii=False, indent=2)
 print("ok", len(d["nodes"]), "nodes", len(d["links"]), "links")

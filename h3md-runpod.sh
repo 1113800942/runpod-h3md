@@ -141,8 +141,7 @@ https://github.com/xiaowuapple-pixel/ComfyUI-Prompt-Enhancer|ComfyUI-Prompt-Enha
 https://github.com/T8mars/Comfyui-Qwen-Image-2.1-MultiAngle-T8|Comfyui-Qwen-Image-2.1-MultiAngle-T8
 https://github.com/T8mars/Comfyui-Qwen-Image-2.1-Fun-Controlnet-Union-T8|Comfyui-Qwen-Image-2.1-Fun-Controlnet-Union-T8
 https://github.com/Zlata-Salyukova/Comfy-Canvas|Comfy-Canvas
-https://github.com/wangweihong/comfyui-costume-gallery|comfyui-costume-gallery
-https://github.com/wangweihong/comfyui-pose-gallery|comfyui-pose-gallery
+https://github.com/mugicha-AI/ComfyUI-PoseAtlas|ComfyUI-PoseAtlas
 https://github.com/ylchen333/ComfyUI-VOSR2|ComfyUI-VOSR2
 https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler|ComfyUI-SeedVR2_VideoUpscaler"
 LLAMA_WHEEL=https://github.com/JamePeng/llama-cpp-python/releases/download/v0.3.46-cu128-linux-20260808/llama_cpp_python-0.3.46+cu128-cp312-cp312-linux_x86_64.whl
@@ -324,6 +323,19 @@ EOF
   if [ ! -s "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" ]; then
     curl -fsSL --retry 5 -o "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" "$DEMO_PLAN_URL" </dev/null \
       || { say "WARNING: could not download the demo plan"; rm -f "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip"; }
+  fi
+
+  # PoseAtlas gallery pictures (the pack ships none; its own script fetches them from the public sources):
+  # all thumbnails (~59 MB) plus full-size poses and outfits. Portrait originals (4.6 GB) are left out.
+  pa="$COMFY/custom_nodes/ComfyUI-PoseAtlas"
+  if [ "$H3MD_QWEN_IMAGE" = "1" ] && [ -f "$pa/scripts/download_images.py" ] && [ ! -f "$pa/.h3md_images_ok" ]; then
+    say "PoseAtlas: downloading gallery pictures"
+    if ( cd "$pa" && python3 scripts/download_images.py && python3 scripts/download_images.py --full --only pose \
+         && python3 scripts/download_images.py --full --only costume ) </dev/null >>"$LOG" 2>&1; then
+      touch "$pa/.h3md_images_ok"
+    else
+      say "WARNING: some PoseAtlas pictures did not download (see $LOG); restart the pod to retry"
+    fi
   fi
 
   if [ "$H3MD_SKIP_MODELS" = "1" ]; then
