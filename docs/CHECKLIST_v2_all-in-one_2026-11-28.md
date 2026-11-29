@@ -114,4 +114,4 @@ tl2012tl 的 TE-Speed-VOSR2、TE-Speed-SeedVR2、TE_MAN 都是编译好的 Windo
   - 旧问题（与本次无关，待查）：H3MD Director simple 里 BFSMiniMaxH3NativeTemporal 节点在模板机上缺失（BFSNodes 未装）。
   - 待用户：浏览器里拖微表情滑条看即时效果；Qwen 跑一张图（含提示词增强）。Pod 已暂停（只算存储费），用户回来后再开。
 - 2026-11-28 19:58 用户在测试机上把所有工作流跑了一遍，都正常（微表情、Qwen 含提示词增强、导演台、Ref Splice）。all-in-one 已快进合并到 main（c843b99），公开模板从现在起用新脚本；模板环境变量加上 H3MD_EXPRESSION=1、H3MD_QWEN_IMAGE=0（已回读确认）。测试机 vfptygmalnzjt1 已删除（回读 404）。测试共开机约 1 小时 20 分钟，约 1.2 美元。
-- 待办：Runpod 控制台里模板的说明页（README）还是旧版，API 改不了，要在控制台网页上改；旧问题 BFSMiniMaxH3NativeTemporal 待查。
+- 2026-11-28 20:03 Runpod 控制台模板说明页已换成新 README（用户 19:57 同意；用 Chrome 在控制台保存，API 回读确认，环境变量保持不变）。BFSMiniMaxH3NativeTemporal：用户确认它只在点开动作复刻模块时启用，平时旁路，不算问题。本次全部完成。
