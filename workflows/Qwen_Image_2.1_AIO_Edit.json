@@ -1,8 +1,8 @@
 {
   "id": "54bb395d-3e60-4c94-b525-85523901575b",
   "revision": 0,
-  "last_node_id": 724,
-  "last_link_id": 1210,
+  "last_node_id": 726,
+  "last_link_id": 1212,
   "nodes": [
     {
       "id": 470,
@@ -18,17 +18,37 @@
       "flags": {},
       "order": 0,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            920,
-            1143
+            920
           ]
         },
         {
+          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": null
@@ -53,7 +73,7 @@
       "type": "LoadImage",
       "pos": [
         -640,
-        2630
+        2640
       ],
       "size": [
         280,
@@ -62,9 +82,29 @@
       "flags": {},
       "order": 1,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -73,6 +113,7 @@
           ]
         },
         {
+          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": []
@@ -85,11 +126,11 @@
         "image": "clipspace-painted-masked-1791793146655.png [input]"
       },
       "widgets_values": [
-        "Eva_final.png",
+        "ComfyUI_temp_recle_00007_.png",
         "image"
       ],
       "widgets_values_named": {
-        "image": "Eva_final.png",
+        "image": "ComfyUI_temp_recle_00007_.png",
         "upload": "image"
       }
     },
@@ -109,9 +150,29 @@
       },
       "order": 2,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -158,9 +219,39 @@
       },
       "order": 3,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "CLIP",
           "name": "CLIP",
           "type": "CLIP",
           "links": [
@@ -207,9 +298,20 @@
       },
       "order": 4,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "VAE",
           "name": "VAE",
           "type": "VAE",
           "links": [
@@ -254,10 +356,11 @@
       "flags": {
         "collapsed": true
       },
-      "order": 49,
+      "order": 48,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "宽度",
           "name": "width",
           "type": "INT",
           "widget": {
@@ -266,16 +369,27 @@
           "link": 808
         },
         {
+          "localized_name": "高度",
           "name": "height",
           "type": "INT",
           "widget": {
             "name": "height"
           },
           "link": 809
+        },
+        {
+          "localized_name": "批量大小",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "Latent",
           "name": "LATENT",
           "type": "LATENT",
           "links": [
@@ -313,15 +427,17 @@
       "flags": {
         "collapsed": false
       },
-      "order": 76,
+      "order": 75,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "Latent",
           "name": "samples",
           "type": "LATENT",
           "link": 733
         },
         {
+          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 731
@@ -329,6 +445,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -356,40 +473,91 @@
         270
       ],
       "flags": {},
-      "order": 73,
+      "order": 72,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "模型",
           "name": "model",
           "type": "MODEL",
           "link": 960
         },
         {
+          "localized_name": "正面条件",
           "name": "positive",
           "type": "CONDITIONING",
           "link": 956
         },
         {
+          "localized_name": "负面条件",
           "name": "negative",
           "type": "CONDITIONING",
           "link": 739
         },
         {
+          "localized_name": "Latent图像",
           "name": "latent_image",
           "type": "LATENT",
           "link": 1142
         },
         {
+          "localized_name": "种子",
           "name": "seed",
           "type": "INT",
           "widget": {
             "name": "seed"
           },
           "link": 1068
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "采样器名称",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "Latent",
           "name": "LATENT",
           "type": "LATENT",
           "links": [
@@ -437,17 +605,37 @@
       "flags": {
         "collapsed": true
       },
-      "order": 54,
+      "order": 53,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 1088
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dtype",
+          "name": "dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "dtype"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -478,30 +666,34 @@
       ],
       "size": [
         250,
-        370
+        350
       ],
       "flags": {},
-      "order": 67,
+      "order": 66,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
           "link": 743
         },
         {
+          "localized_name": "image_1",
           "name": "images.image_1",
           "shape": 7,
           "type": "IMAGE",
           "link": 1178
         },
         {
+          "localized_name": "vae",
           "name": "vae",
           "shape": 7,
           "type": "VAE",
           "link": 745
         },
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "widget": {
@@ -510,43 +702,60 @@
           "link": 932
         },
         {
-          "name": "images.image_12",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 1143
+          "localized_name": "negative_prompt",
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": null
         },
         {
-          "name": "images.image_13",
+          "localized_name": "resolution",
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "name": "images.image_12",
           "shape": 7,
           "type": "IMAGE",
           "link": 1144
         },
         {
-          "name": "images.image_14",
+          "localized_name": "image_13",
+          "name": "images.image_13",
           "shape": 7,
           "type": "IMAGE",
           "link": 1145
         },
         {
-          "name": "images.image_15",
+          "localized_name": "image_14",
+          "name": "images.image_14",
           "shape": 7,
           "type": "IMAGE",
           "link": 1146
         },
         {
+          "localized_name": "image_15",
+          "name": "images.image_15",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1208
+        },
+        {
+          "localized_name": "image_16",
           "name": "images.image_16",
           "shape": 7,
           "type": "IMAGE",
-          "link": 1197
+          "link": null
         },
         {
+          "localized_name": "image_2",
           "name": "images.image_2",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 1198
-        },
-        {
-          "name": "images.image_3",
           "shape": 7,
           "type": "IMAGE",
           "link": null
@@ -554,6 +763,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
@@ -563,6 +773,7 @@
           ]
         },
         {
+          "localized_name": "negative",
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
@@ -572,6 +783,7 @@
           ]
         },
         {
+          "localized_name": "latent",
           "name": "latent",
           "type": "LATENT",
           "links": [
@@ -609,9 +821,29 @@
       "flags": {},
       "order": 5,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -620,6 +852,7 @@
           ]
         },
         {
+          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": null
@@ -651,7 +884,7 @@
         410
       ],
       "flags": {},
-      "order": 64,
+      "order": 63,
       "mode": 0,
       "inputs": [
         {
@@ -697,13 +930,13 @@
           "type": "PowerLoraLoaderHeaderWidget"
         },
         {
-          "on": true,
+          "on": false,
           "lora": "qwen2-1-detailer-v1-elusarcas.safetensors",
-          "strength": 0.7,
+          "strength": 0.6,
           "strengthTwo": null
         },
         {
-          "on": false,
+          "on": true,
           "lora": "QWEN2.1_Breasts_Slider_V1.safetensors",
           "strength": 5,
           "strengthTwo": null
@@ -715,7 +948,7 @@
           "strengthTwo": null
         },
         {
-          "on": true,
+          "on": false,
           "lora": "Qwen2.1_Low_Resolution_Slider_V1-3-3.safetensors",
           "strength": -2,
           "strengthTwo": null
@@ -751,7 +984,7 @@
           "strengthTwo": null
         },
         {
-          "on": true,
+          "on": false,
           "lora": "QWEN2.1 HyperDetailedColoredPencil-ArsMJStyle, Colored pencil hyperdetailed realism.safetensors",
           "strength": 1,
           "strengthTwo": null
@@ -771,13 +1004,13 @@
           "type": "PowerLoraLoaderHeaderWidget"
         },
         "lora_1": {
-          "on": true,
+          "on": false,
           "lora": "qwen2-1-detailer-v1-elusarcas.safetensors",
-          "strength": 0.7,
+          "strength": 0.6,
           "strengthTwo": null
         },
         "lora_2": {
-          "on": false,
+          "on": true,
           "lora": "QWEN2.1_Breasts_Slider_V1.safetensors",
           "strength": 5,
           "strengthTwo": null
@@ -789,7 +1022,7 @@
           "strengthTwo": null
         },
         "lora_4": {
-          "on": true,
+          "on": false,
           "lora": "Qwen2.1_Low_Resolution_Slider_V1-3-3.safetensors",
           "strength": -2,
           "strengthTwo": null
@@ -825,7 +1058,7 @@
           "strengthTwo": null
         },
         "lora_10": {
-          "on": true,
+          "on": false,
           "lora": "QWEN2.1 HyperDetailedColoredPencil-ArsMJStyle, Colored pencil hyperdetailed realism.safetensors",
           "strength": 1,
           "strengthTwo": null
@@ -854,17 +1087,37 @@
       "flags": {
         "collapsed": true
       },
-      "order": 85,
+      "order": 84,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "任意内容",
           "name": "anything",
           "type": "*",
           "link": 779
+        },
+        {
+          "localized_name": "清除缓存",
+          "name": "purge_cache",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "purge_cache"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "清除模型",
+          "name": "purge_models",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "purge_models"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "any",
           "name": "any",
           "type": "*",
           "links": null
@@ -898,10 +1151,21 @@
       ],
       "flags": {},
       "order": 7,
-      "mode": 0,
-      "inputs": [],
+      "mode": 4,
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": [
@@ -909,6 +1173,7 @@
           ]
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": null
@@ -921,10 +1186,10 @@
         "Node name for S&R": "CR Prompt Text"
       },
       "widgets_values": [
-        "Fix damaged pixels, Increase texture details, Improve image texture, Ultra-realistic photos, Authentic portrait photography, Realistic skin, Cool white skin tone, Fair skin texture, Studio lighting, Professional digital portraits, Well-defined facial features, Masterpiece, Clearly visible hair, 64K photo, an ultra-high-resolution photograph captured with a professional DSLR camera, using master-level photographic techniques by a professional photographer. 冷白皮, 哑光肌理, 皮肤自然毛孔和纹理, 高清修复, 皮肤恢复红润血色。去掉脸部和全身皮肤油光. 增加锐化, 去除噪点, "
+        "Fix damaged pixels, Increase texture details, Improve image texture, Ultra-realistic photos, Authentic portrait photography, Realistic skin, Cool white skin tone, Fair skin texture, Studio lighting, Professional digital portraits, Well-defined facial features, Masterpiece, Clearly visible hair, 64K photo, an ultra-high-resolution photograph captured with a professional DSLR camera, using master-level photographic techniques by a professional photographer. 哑光肌理, 皮肤自然, 高清修复, 皮肤恢复红润血色。去掉脸部和全身皮肤油光. 增加锐化, 去除噪点, "
       ],
       "widgets_values_named": {
-        "prompt": "Fix damaged pixels, Increase texture details, Improve image texture, Ultra-realistic photos, Authentic portrait photography, Realistic skin, Cool white skin tone, Fair skin texture, Studio lighting, Professional digital portraits, Well-defined facial features, Masterpiece, Clearly visible hair, 64K photo, an ultra-high-resolution photograph captured with a professional DSLR camera, using master-level photographic techniques by a professional photographer. 冷白皮, 哑光肌理, 皮肤自然毛孔和纹理, 高清修复, 皮肤恢复红润血色。去掉脸部和全身皮肤油光. 增加锐化, 去除噪点, "
+        "prompt": "Fix damaged pixels, Increase texture details, Improve image texture, Ultra-realistic photos, Authentic portrait photography, Realistic skin, Cool white skin tone, Fair skin texture, Studio lighting, Professional digital portraits, Well-defined facial features, Masterpiece, Clearly visible hair, 64K photo, an ultra-high-resolution photograph captured with a professional DSLR camera, using master-level photographic techniques by a professional photographer. 哑光肌理, 皮肤自然, 高清修复, 皮肤恢复红润血色。去掉脸部和全身皮肤油光. 增加锐化, 去除噪点, "
       },
       "color": "#232",
       "bgcolor": "#353"
@@ -943,14 +1208,26 @@
       "flags": {},
       "order": 8,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": []
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -982,10 +1259,11 @@
         870
       ],
       "flags": {},
-      "order": 84,
+      "order": 83,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "图像",
           "name": "images",
           "type": "IMAGE",
           "link": 1206
@@ -993,6 +1271,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
           "links": [
@@ -1005,9 +1284,7 @@
         "cnr_id": "comfy-core",
         "ver": "0.37.0",
         "Node name for S&R": "PreviewImage"
-      },
-      "widgets_values": [],
-      "widgets_values_named": {}
+      }
     },
     {
       "id": 499,
@@ -1021,7 +1298,7 @@
         870
       ],
       "flags": {},
-      "order": 86,
+      "order": 85,
       "mode": 0,
       "inputs": [
         {
@@ -1056,12 +1333,12 @@
           {
             "name": "A",
             "selected": true,
-            "url": "/api/view?filename=rgthree.compare._temp_mqznn_00006_.png&type=temp&subfolder=&rand=0.41076079966554935"
+            "url": "/api/view?filename=rgthree.compare._temp_oykos_00022_.png&type=temp&subfolder=&rand=0.1612680171106935"
           },
           {
             "name": "B",
             "selected": true,
-            "url": "/api/view?filename=rgthree.compare._temp_mqznn_00007_.png&type=temp&subfolder=&rand=0.17717458306738632"
+            "url": "/api/view?filename=rgthree.compare._temp_oykos_00023_.png&type=temp&subfolder=&rand=0.393509454197826"
           }
         ]
       ],
@@ -1071,13 +1348,13 @@
             {
               "name": "A",
               "selected": true,
-              "url": "/api/view?filename=rgthree.compare._temp_mqznn_00006_.png&type=temp&subfolder=&rand=0.41076079966554935",
+              "url": "/api/view?filename=rgthree.compare._temp_oykos_00022_.png&type=temp&subfolder=&rand=0.1612680171106935",
               "img": {}
             },
             {
               "name": "B",
               "selected": true,
-              "url": "/api/view?filename=rgthree.compare._temp_mqznn_00007_.png&type=temp&subfolder=&rand=0.17717458306738632",
+              "url": "/api/view?filename=rgthree.compare._temp_oykos_00023_.png&type=temp&subfolder=&rand=0.393509454197826",
               "img": {}
             }
           ]
@@ -1099,9 +1376,48 @@
       "order": 9,
       "mode": 0,
       "showAdvanced": true,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "宽高比",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "百万像素",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "倍数",
+          "name": "multiple",
+          "type": "INT",
+          "widget": {
+            "name": "multiple"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "预览",
+          "name": "preview",
+          "shape": 7,
+          "type": "RESOLUTION_PREVIEW",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "宽度",
           "name": "width",
           "type": "INT",
           "links": [
@@ -1109,6 +1425,7 @@
           ]
         },
         {
+          "localized_name": "高度",
           "name": "height",
           "type": "INT",
           "links": [
@@ -1122,12 +1439,12 @@
         "Node name for S&R": "ResolutionSelector"
       },
       "widgets_values": [
-        "9:16 (Portrait Widescreen)",
+        "3:4 (Portrait Standard)",
         2.5000000000000004,
         8
       ],
       "widgets_values_named": {
-        "aspect_ratio": "9:16 (Portrait Widescreen)",
+        "aspect_ratio": "3:4 (Portrait Standard)",
         "megapixels": 2.5000000000000004,
         "multiple": 8
       },
@@ -1148,24 +1465,36 @@
       "flags": {
         "collapsed": false
       },
-      "order": 70,
+      "order": 69,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "为假时",
           "name": "on_false",
           "shape": 7,
           "type": "LATENT",
           "link": 1167
         },
         {
+          "localized_name": "为真时",
           "name": "on_true",
           "shape": 7,
           "type": "LATENT",
           "link": 807
+        },
+        {
+          "localized_name": "切换",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "输出",
           "name": "output",
           "type": "LATENT",
           "links": [
@@ -1202,17 +1531,28 @@
         60
       ],
       "flags": {},
-      "order": 80,
+      "order": 79,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "图像",
           "name": "image",
           "type": "IMAGE",
           "link": 846
+        },
+        {
+          "localized_name": "色温",
+          "name": "temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temperature"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "links": [
@@ -1251,17 +1591,28 @@
         60
       ],
       "flags": {},
-      "order": 79,
+      "order": 78,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "图像",
           "name": "image",
           "type": "IMAGE",
           "link": 1130
+        },
+        {
+          "localized_name": "Gamma",
+          "name": "gamma",
+          "type": "FLOAT",
+          "widget": {
+            "name": "gamma"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "links": [
@@ -1300,17 +1651,46 @@
         120
       ],
       "flags": {},
-      "order": 81,
+      "order": 80,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "图像",
           "name": "image",
           "type": "IMAGE",
           "link": 1046
+        },
+        {
+          "localized_name": "亮度",
+          "name": "brightness",
+          "type": "FLOAT",
+          "widget": {
+            "name": "brightness"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "对比度",
+          "name": "contrast",
+          "type": "FLOAT",
+          "widget": {
+            "name": "contrast"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "饱和度",
+          "name": "saturation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "saturation"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "links": [
@@ -1387,14 +1767,26 @@
       "flags": {},
       "order": 11,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": null
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": null
@@ -1425,17 +1817,19 @@
         90
       ],
       "flags": {},
-      "order": 53,
+      "order": 52,
       "mode": 4,
       "inputs": [
         {
           "label": "图像",
+          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "link": 1180
         },
         {
           "label": "预处理器",
+          "localized_name": "preprocessor",
           "name": "preprocessor",
           "shape": 7,
           "type": "COMBO",
@@ -1446,6 +1840,7 @@
         },
         {
           "label": "分辨率",
+          "localized_name": "resolution",
           "name": "resolution",
           "shape": 7,
           "type": "INT",
@@ -1458,6 +1853,7 @@
       "outputs": [
         {
           "label": "图像",
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -1496,67 +1892,70 @@
       ],
       "size": [
         261.999609375,
-        440
+        420
       ],
       "flags": {},
-      "order": 60,
+      "order": 59,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "pe_model",
           "name": "pe_model",
           "shape": 7,
           "type": "QWE_PE_MODEL",
           "link": 1102
         },
         {
+          "localized_name": "pe_settings",
           "name": "pe_settings",
           "shape": 7,
           "type": "QWE_PE_SETTINGS",
           "link": null
         },
         {
+          "localized_name": "Image 1",
           "name": "Image 1",
           "shape": 7,
           "type": "IMAGE",
           "link": 1177
         },
         {
+          "localized_name": "Image 2",
           "name": "Image 2",
           "shape": 7,
           "type": "IMAGE",
           "link": 920
         },
         {
+          "localized_name": "Image 3",
           "name": "Image 3",
           "shape": 7,
           "type": "IMAGE",
           "link": 921
         },
         {
+          "localized_name": "Image 4",
           "name": "Image 4",
           "shape": 7,
           "type": "IMAGE",
           "link": 1010
         },
         {
+          "localized_name": "Image 5",
           "name": "Image 5",
           "shape": 7,
           "type": "IMAGE",
-          "link": 1199
+          "link": 1209
         },
         {
+          "localized_name": "Image 6",
           "name": "Image 6",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 1200
-        },
-        {
-          "name": "Image 7",
           "shape": 7,
           "type": "IMAGE",
           "link": null
         },
         {
+          "localized_name": "Prompt",
           "name": "Prompt",
           "type": "STRING",
           "widget": {
@@ -1565,16 +1964,81 @@
           "link": 1100
         },
         {
+          "localized_name": "Task",
+          "name": "Task",
+          "type": "COMBO",
+          "widget": {
+            "name": "Task"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Seed",
           "name": "Seed",
           "type": "INT",
           "widget": {
             "name": "Seed"
           },
           "link": 1201
+        },
+        {
+          "localized_name": "Use Cache",
+          "name": "Use Cache",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "Use Cache"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Target Megapixels",
+          "name": "Target Megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "Target Megapixels"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Aspect Ratio",
+          "name": "Aspect Ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "Aspect Ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Prompt Count",
+          "name": "Prompt Count",
+          "type": "INT",
+          "widget": {
+            "name": "Prompt Count"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Output Language",
+          "name": "Output Language",
+          "type": "COMBO",
+          "widget": {
+            "name": "Output Language"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Prompt Enhancement",
+          "name": "Prompt Enhancement",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "Prompt Enhancement"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "Positive Prompt",
           "name": "Positive Prompt",
           "shape": 6,
           "type": "STRING",
@@ -1584,30 +2048,35 @@
           ]
         },
         {
+          "localized_name": "WH Ratio",
           "name": "WH Ratio",
           "shape": 6,
           "type": "STRING",
           "links": null
         },
         {
+          "localized_name": "Ratio Follow",
           "name": "Ratio Follow",
           "shape": 6,
           "type": "STRING",
           "links": null
         },
         {
+          "localized_name": "Parse OK",
           "name": "Parse OK",
           "shape": 6,
           "type": "BOOLEAN",
           "links": null
         },
         {
+          "localized_name": "Width",
           "name": "Width",
           "shape": 6,
           "type": "INT",
           "links": null
         },
         {
+          "localized_name": "Height",
           "name": "Height",
           "shape": 6,
           "type": "INT",
@@ -1659,9 +2128,92 @@
       "flags": {},
       "order": 12,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "T2I GGUF",
+          "name": "T2I GGUF",
+          "type": "COMBO",
+          "widget": {
+            "name": "T2I GGUF"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "I2I GGUF",
+          "name": "I2I GGUF",
+          "type": "COMBO",
+          "widget": {
+            "name": "I2I GGUF"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Vision Model",
+          "name": "Vision Model",
+          "type": "COMBO",
+          "widget": {
+            "name": "Vision Model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "GPU Offload Layers",
+          "name": "GPU Offload Layers",
+          "type": "INT",
+          "widget": {
+            "name": "GPU Offload Layers"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Context Length",
+          "name": "Context Length",
+          "type": "COMBO",
+          "widget": {
+            "name": "Context Length"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "System Prompt File",
+          "name": "System Prompt File",
+          "type": "STRING",
+          "widget": {
+            "name": "System Prompt File"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Thinking",
+          "name": "Thinking",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "Thinking"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Unload Model After Generation",
+          "name": "Unload Model After Generation",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "Unload Model After Generation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "Plan Tokens",
+          "name": "Plan Tokens",
+          "type": "INT",
+          "widget": {
+            "name": "Plan Tokens"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "PE Model",
           "name": "PE Model",
           "type": "QWE_PE_MODEL",
           "links": [
@@ -1712,11 +2264,12 @@
         80
       ],
       "flags": {},
-      "order": 65,
+      "order": 64,
       "mode": 0,
       "inputs": [
         {
           "label": "文本1",
+          "localized_name": "text1",
           "name": "text1",
           "shape": 7,
           "type": "STRING",
@@ -1724,6 +2277,7 @@
         },
         {
           "label": "文本2",
+          "localized_name": "text2",
           "name": "text2",
           "shape": 7,
           "type": "STRING",
@@ -1731,6 +2285,7 @@
         },
         {
           "label": "分隔符",
+          "localized_name": "separator",
           "name": "separator",
           "shape": 7,
           "type": "STRING",
@@ -1743,6 +2298,7 @@
       "outputs": [
         {
           "label": "字符串",
+          "localized_name": "STRING",
           "name": "STRING",
           "type": "*",
           "links": [
@@ -1752,6 +2308,7 @@
         },
         {
           "label": "显示帮助",
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -1791,9 +2348,20 @@
       "flags": {},
       "order": 13,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": [
@@ -1802,6 +2370,7 @@
           ]
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -1813,10 +2382,10 @@
         "Node name for S&R": "CR Prompt Text"
       },
       "widgets_values": [
-        "用图1中的女性, a pale human blonde woman with platinum hair swept into an elegant updo, wearing an ornate gold crown set with a large blue sapphire, black cape with red lining draped over a form-fitting ivory satin bodice, long white satin gloves extending past the elbow, gold leaf embroidery on the cuffs and bodice, blue gemstone earrings, red lips, cold intense blue eyes, red white and gold palette with strong contrast, brushed metal accents, transparent background, isolated subject, no backdrop, no floor, no ground shadows."
+        "图1中女子乳房增大"
       ],
       "widgets_values_named": {
-        "prompt": "用图1中的女性, a pale human blonde woman with platinum hair swept into an elegant updo, wearing an ornate gold crown set with a large blue sapphire, black cape with red lining draped over a form-fitting ivory satin bodice, long white satin gloves extending past the elbow, gold leaf embroidery on the cuffs and bodice, blue gemstone earrings, red lips, cold intense blue eyes, red white and gold palette with strong contrast, brushed metal accents, transparent background, isolated subject, no backdrop, no floor, no ground shadows."
+        "prompt": "图1中女子乳房增大"
       },
       "color": "#223",
       "bgcolor": "#335"
@@ -1825,18 +2394,19 @@
       "id": 583,
       "type": "PreviewImage",
       "pos": [
-        -1520,
-        2320
+        -1490,
+        2310
       ],
       "size": [
         190,
         250
       ],
       "flags": {},
-      "order": 57,
+      "order": 56,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "图像",
           "name": "images",
           "type": "IMAGE",
           "link": 940
@@ -1844,6 +2414,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
           "links": [
@@ -1921,9 +2492,20 @@
       "flags": {},
       "order": 15,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "union_model",
+          "name": "union_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "union_model"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "union_patch",
           "name": "union_patch",
           "type": "MODEL_PATCH",
           "links": [
@@ -1947,7 +2529,7 @@
       "id": 588,
       "type": "QwenImage21UnionApply",
       "pos": [
-        -1780,
+        -1760,
         2320
       ],
       "size": [
@@ -1955,45 +2537,88 @@
         230
       ],
       "flags": {},
-      "order": 69,
+      "order": 68,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 1049
         },
         {
+          "localized_name": "union_patch",
           "name": "union_patch",
           "type": "MODEL_PATCH",
           "link": 957
         },
         {
+          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 961
         },
         {
+          "localized_name": "control_image",
           "name": "control_image",
           "shape": 7,
           "type": "IMAGE",
           "link": 958
         },
         {
+          "localized_name": "inpaint_image",
           "name": "inpaint_image",
           "shape": 7,
           "type": "IMAGE",
           "link": null
         },
         {
+          "localized_name": "mask",
           "name": "mask",
           "shape": 7,
           "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "control_mode",
+          "name": "control_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "control_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "start_percent",
+          "name": "start_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_percent"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "end_percent",
+          "name": "end_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "end_percent"
+          },
           "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -2033,10 +2658,11 @@
         330
       ],
       "flags": {},
-      "order": 62,
+      "order": 61,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "link": 971
@@ -2044,6 +2670,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "字符串",
           "name": "STRING",
           "shape": 6,
           "type": "STRING",
@@ -2056,10 +2683,10 @@
         "Node name for S&R": "ShowText|pysssss"
       },
       "widgets_values": [
-        "将图1中这位年轻女性重塑为一张红、白、金三色高对比的宫廷风孤立人像：完整保留她原有的面部特征、五官比例、白皙肤色与年龄段，神情转为冷峻锐利，蓝色双眼直视镜头，目光冰冷而集中；把原本披散的长发梳理为铂金色的优雅盘发，发丝光滑服帖地拢于脑后，在她头顶佩戴一顶华丽金色皇冠，冠身刻有繁复的金属纹样，中央镶嵌一颗硕大的蓝色蓝宝石，耳畔配一对蓝色宝石耳环，唇部涂上饱和的红色唇妆；将原本的白色背心替换为一件合身的象牙色缎面上衣，缎面泛着柔和的丝质光泽，外披一件黑色斗篷，红色内衬沿斗篷边缘垂落，双肘以下的手臂佩戴过肘的白色缎面长手套，手套与上衣表面点缀金色枝叶刺绣与拉丝金属质感的配件细节；人物以包含双肘与手部的半身构图居于画面中央，姿态端正挺立，背景替换为向四周延伸的无缝纯白色，画面仅保留人物主体本身，省略地面与投影，人物边缘干净利落，整体保持红、白、金的高对比配色；布光采用单一方向的侧向硬光，在面部、缎面与金属配件上形成明确的受光面与阴影面，金色皇冠与蓝色宝石呈现清晰高光，整体保持精致写实的人像摄影质感。"
+        "将图1中女性的胸部由原本较为平缓的形态改为明显更大、更丰满的胸型，同时让她所穿的缎面翻领衬衫前襟布料随之产生自然的张力与垂坠变化，前襟开口处因胸部撑起而呈现更饱满的弧度，布料褶皱与缎面高光随新的胸型自然延展，使衬衫的穿着效果真实贴合；在此基础上，完整保留她的面部特征与五官比例、温和的浅笑与直视镜头的眼神、向后盘起的低发髻与额侧散落的碎发、双耳佩戴的小巧耳钉，以及衬衫的款式、版型与面料光泽，人物的站姿、肩颈线条、手臂位置与在画面中的大小位置均与图1完全一致，背景的纯色影棚幕布与柔和均匀的正面布光也一并保持不变，整体保持原图的写实人像摄影风格与半身构图。"
       ],
       "widgets_values_named": {
-        "text_0": "将图1中这位年轻女性重塑为一张红、白、金三色高对比的宫廷风孤立人像：完整保留她原有的面部特征、五官比例、白皙肤色与年龄段，神情转为冷峻锐利，蓝色双眼直视镜头，目光冰冷而集中；把原本披散的长发梳理为铂金色的优雅盘发，发丝光滑服帖地拢于脑后，在她头顶佩戴一顶华丽金色皇冠，冠身刻有繁复的金属纹样，中央镶嵌一颗硕大的蓝色蓝宝石，耳畔配一对蓝色宝石耳环，唇部涂上饱和的红色唇妆；将原本的白色背心替换为一件合身的象牙色缎面上衣，缎面泛着柔和的丝质光泽，外披一件黑色斗篷，红色内衬沿斗篷边缘垂落，双肘以下的手臂佩戴过肘的白色缎面长手套，手套与上衣表面点缀金色枝叶刺绣与拉丝金属质感的配件细节；人物以包含双肘与手部的半身构图居于画面中央，姿态端正挺立，背景替换为向四周延伸的无缝纯白色，画面仅保留人物主体本身，省略地面与投影，人物边缘干净利落，整体保持红、白、金的高对比配色；布光采用单一方向的侧向硬光，在面部、缎面与金属配件上形成明确的受光面与阴影面，金色皇冠与蓝色宝石呈现清晰高光，整体保持精致写实的人像摄影质感。"
+        "text_0": "将图1中女性的胸部由原本较为平缓的形态改为明显更大、更丰满的胸型，同时让她所穿的缎面翻领衬衫前襟布料随之产生自然的张力与垂坠变化，前襟开口处因胸部撑起而呈现更饱满的弧度，布料褶皱与缎面高光随新的胸型自然延展，使衬衫的穿着效果真实贴合；在此基础上，完整保留她的面部特征与五官比例、温和的浅笑与直视镜头的眼神、向后盘起的低发髻与额侧散落的碎发、双耳佩戴的小巧耳钉，以及衬衫的款式、版型与面料光泽，人物的站姿、肩颈线条、手臂位置与在画面中的大小位置均与图1完全一致，背景的纯色影棚幕布与柔和均匀的正面布光也一并保持不变，整体保持原图的写实人像摄影风格与半身构图。"
       }
     },
     {
@@ -2076,9 +2703,29 @@
       "flags": {},
       "order": 16,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -2086,6 +2733,7 @@
           ]
         },
         {
+          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": []
@@ -2119,9 +2767,29 @@
       "flags": {},
       "order": 17,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -2129,6 +2797,7 @@
           ]
         },
         {
+          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": []
@@ -2162,17 +2831,38 @@
       "flags": {
         "collapsed": true
       },
-      "order": 58,
+      "order": 57,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "model",
           "name": "model",
           "type": "MODEL",
           "link": 1007
+        },
+        {
+          "localized_name": "sage_attention",
+          "name": "sage_attention",
+          "type": "COMBO",
+          "widget": {
+            "name": "sage_attention"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "allow_compile",
+          "name": "allow_compile",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "allow_compile"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -2206,11 +2896,12 @@
         130
       ],
       "flags": {},
-      "order": 52,
+      "order": 51,
       "mode": 4,
       "inputs": [
         {
           "label": "场景来源图（可选）",
+          "localized_name": "场景来源图（可选）",
           "name": "reference_image",
           "shape": 7,
           "type": "IMAGE",
@@ -2218,6 +2909,7 @@
         },
         {
           "label": "外部引导图（可选）",
+          "localized_name": "外部引导图（可选）",
           "name": "structure_image",
           "shape": 7,
           "type": "IMAGE",
@@ -2225,6 +2917,7 @@
         },
         {
           "label": "参考图 1（通用）",
+          "localized_name": "actor_reference_1",
           "name": "actor_references.actor_reference_1",
           "shape": 7,
           "type": "IMAGE",
@@ -2232,15 +2925,26 @@
         },
         {
           "label": "姿势关键点（高级）",
+          "localized_name": "pose_keypoints",
           "name": "pose_keypoints",
           "shape": 7,
           "type": "POSE_KEYPOINT",
+          "link": null
+        },
+        {
+          "localized_name": "snapshot",
+          "name": "snapshot",
+          "type": "STRING",
+          "widget": {
+            "name": "snapshot"
+          },
           "link": null
         }
       ],
       "outputs": [
         {
           "label": "当前构图引导",
+          "localized_name": "guide_image_2",
           "name": "guide_image_2",
           "type": "IMAGE",
           "links": [
@@ -2248,6 +2952,7 @@
           ]
         },
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": [
@@ -2256,11 +2961,13 @@
         },
         {
           "label": "场景与参考设置",
+          "localized_name": "scene_json",
           "name": "scene_json",
           "type": "STRING",
           "links": null
         },
         {
+          "localized_name": "anyangle_lora_strength",
           "name": "anyangle_lora_strength",
           "type": "FLOAT",
           "links": null
@@ -2294,10 +3001,11 @@
         270
       ],
       "flags": {},
-      "order": 55,
+      "order": 54,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "图像",
           "name": "images",
           "type": "IMAGE",
           "link": 1026
@@ -2305,6 +3013,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
           "links": null
@@ -2330,10 +3039,11 @@
         240
       ],
       "flags": {},
-      "order": 56,
+      "order": 55,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "link": 1028
@@ -2341,6 +3051,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "字符串",
           "name": "STRING",
           "shape": 6,
           "type": "STRING",
@@ -2371,11 +3082,12 @@
       "flags": {
         "collapsed": true
       },
-      "order": 59,
+      "order": 58,
       "mode": 4,
       "inputs": [
         {
           "label": "文本1",
+          "localized_name": "text1",
           "name": "text1",
           "shape": 7,
           "type": "STRING",
@@ -2383,6 +3095,7 @@
         },
         {
           "label": "文本2",
+          "localized_name": "text2",
           "name": "text2",
           "shape": 7,
           "type": "STRING",
@@ -2390,6 +3103,7 @@
         },
         {
           "label": "分隔符",
+          "localized_name": "separator",
           "name": "separator",
           "shape": 7,
           "type": "STRING",
@@ -2402,12 +3116,14 @@
       "outputs": [
         {
           "label": "字符串",
+          "localized_name": "STRING",
           "name": "STRING",
           "type": "*",
           "links": []
         },
         {
           "label": "显示帮助",
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -2447,9 +3163,20 @@
       "flags": {},
       "order": 18,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": [
@@ -2457,6 +3184,7 @@
           ]
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -2489,17 +3217,37 @@
         90
       ],
       "flags": {},
-      "order": 66,
+      "order": 65,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "模型",
           "name": "model",
           "type": "MODEL",
           "link": 1048
+        },
+        {
+          "localized_name": "LoRA名称",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "模型强度",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -2537,9 +3285,20 @@
       "flags": {},
       "order": 19,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "sigmas"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "Sigmas",
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
@@ -2578,6 +3337,7 @@
       "inputs": [
         {
           "label": "sampler_name",
+          "localized_name": "采样器名称",
           "name": "sampler_name",
           "type": "COMBO",
           "widget": {
@@ -2589,6 +3349,7 @@
       "outputs": [
         {
           "label": "SAMPLER",
+          "localized_name": "采样器",
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
@@ -2636,50 +3397,76 @@
         230
       ],
       "flags": {},
-      "order": 72,
+      "order": 71,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "模型",
           "name": "model",
           "type": "MODEL",
           "link": 1063
         },
         {
+          "localized_name": "正面条件",
           "name": "positive",
           "type": "CONDITIONING",
           "link": 1061
         },
         {
+          "localized_name": "负面条件",
           "name": "negative",
           "type": "CONDITIONING",
           "link": 1062
         },
         {
+          "localized_name": "采样器",
           "name": "sampler",
           "type": "SAMPLER",
           "link": 1060
         },
         {
+          "localized_name": "Sigmas",
           "name": "sigmas",
           "type": "SIGMAS",
           "link": 1059
         },
         {
+          "localized_name": "Latent",
           "name": "latent_image",
           "type": "LATENT",
           "link": 1064
         },
         {
+          "localized_name": "添加噪波",
+          "name": "add_noise",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "add_noise"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "噪波种子",
           "name": "noise_seed",
           "type": "INT",
           "widget": {
             "name": "noise_seed"
           },
           "link": 1066
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "Latent",
           "name": "output",
           "type": "LATENT",
           "links": [
@@ -2687,6 +3474,7 @@
           ]
         },
         {
+          "localized_name": "降噪Latent",
           "name": "denoised_output",
           "type": "LATENT",
           "links": null
@@ -2724,7 +3512,7 @@
         26
       ],
       "flags": {},
-      "order": 50,
+      "order": 49,
       "mode": 0,
       "inputs": [
         {
@@ -2768,9 +3556,29 @@
       },
       "order": 21,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -2815,15 +3623,17 @@
       "flags": {
         "collapsed": true
       },
-      "order": 75,
+      "order": 74,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "Latent",
           "name": "samples",
           "type": "LATENT",
           "link": 1076
         },
         {
+          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 1077
@@ -2831,6 +3641,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -2860,28 +3671,32 @@
       "flags": {
         "collapsed": true
       },
-      "order": 51,
+      "order": 50,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "input_a",
           "name": "input_a",
           "shape": 7,
           "type": "MODEL",
           "link": 1089
         },
         {
+          "localized_name": "input_b",
           "name": "input_b",
           "shape": 7,
           "type": "MODEL",
           "link": 1090
         },
         {
+          "localized_name": "input_c",
           "name": "input_c",
           "shape": 7,
           "type": "MODEL",
           "link": 1171
         },
         {
+          "localized_name": "input_d",
           "name": "input_d",
           "shape": 7,
           "type": "MODEL",
@@ -2890,6 +3705,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "output",
           "name": "output",
           "type": "MODEL",
           "links": [
@@ -2897,11 +3713,13 @@
           ]
         },
         {
+          "localized_name": "resolved_index",
           "name": "resolved_index",
           "type": "INT",
           "links": []
         },
         {
+          "localized_name": "count",
           "name": "count",
           "type": "INT",
           "links": []
@@ -2928,28 +3746,32 @@
       "flags": {
         "collapsed": true
       },
-      "order": 78,
+      "order": 77,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "input_a",
           "name": "input_a",
           "shape": 7,
           "type": "IMAGE",
           "link": 1170
         },
         {
+          "localized_name": "input_b",
           "name": "input_b",
           "shape": 7,
           "type": "IMAGE",
           "link": 1092
         },
         {
+          "localized_name": "input_c",
           "name": "input_c",
           "shape": 7,
           "type": "IMAGE",
           "link": 1169
         },
         {
+          "localized_name": "input_d",
           "name": "input_d",
           "shape": 7,
           "type": "IMAGE",
@@ -2958,6 +3780,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "output",
           "name": "output",
           "type": "IMAGE",
           "links": [
@@ -2965,11 +3788,13 @@
           ]
         },
         {
+          "localized_name": "resolved_index",
           "name": "resolved_index",
           "type": "INT",
           "links": []
         },
         {
+          "localized_name": "count",
           "name": "count",
           "type": "INT",
           "links": []
@@ -2994,22 +3819,25 @@
         70
       ],
       "flags": {},
-      "order": 63,
+      "order": 62,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "input_a",
           "name": "input_a",
           "shape": 7,
           "type": "STRING",
           "link": 1108
         },
         {
+          "localized_name": "input_b",
           "name": "input_b",
           "shape": 7,
           "type": "STRING",
           "link": 1107
         },
         {
+          "localized_name": "input_c",
           "name": "input_c",
           "shape": 7,
           "type": "STRING",
@@ -3018,6 +3846,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "output",
           "name": "output",
           "type": "STRING",
           "links": [
@@ -3025,11 +3854,13 @@
           ]
         },
         {
+          "localized_name": "resolved_index",
           "name": "resolved_index",
           "type": "INT",
           "links": null
         },
         {
+          "localized_name": "count",
           "name": "count",
           "type": "INT",
           "links": null
@@ -3055,15 +3886,17 @@
       "flags": {
         "collapsed": true
       },
-      "order": 77,
+      "order": 76,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "Latent",
           "name": "samples",
           "type": "LATENT",
           "link": 1147
         },
         {
+          "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
           "link": 1151
@@ -3071,6 +3904,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -3102,9 +3936,29 @@
       },
       "order": 22,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -3147,50 +4001,76 @@
         230
       ],
       "flags": {},
-      "order": 74,
+      "order": 73,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "模型",
           "name": "model",
           "type": "MODEL",
           "link": 1175
         },
         {
+          "localized_name": "正面条件",
           "name": "positive",
           "type": "CONDITIONING",
           "link": 1156
         },
         {
+          "localized_name": "负面条件",
           "name": "negative",
           "type": "CONDITIONING",
           "link": 1157
         },
         {
+          "localized_name": "采样器",
           "name": "sampler",
           "type": "SAMPLER",
           "link": 1148
         },
         {
+          "localized_name": "Sigmas",
           "name": "sigmas",
           "type": "SIGMAS",
           "link": 1149
         },
         {
+          "localized_name": "Latent",
           "name": "latent_image",
           "type": "LATENT",
           "link": 1159
         },
         {
+          "localized_name": "添加噪波",
+          "name": "add_noise",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "add_noise"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "噪波种子",
           "name": "noise_seed",
           "type": "INT",
           "widget": {
             "name": "noise_seed"
           },
           "link": 1153
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "Latent",
           "name": "output",
           "type": "LATENT",
           "links": [
@@ -3198,6 +4078,7 @@
           ]
         },
         {
+          "localized_name": "降噪Latent",
           "name": "denoised_output",
           "type": "LATENT",
           "links": []
@@ -3240,6 +4121,7 @@
       "inputs": [
         {
           "label": "sampler_name",
+          "localized_name": "采样器名称",
           "name": "sampler_name",
           "type": "COMBO",
           "widget": {
@@ -3251,6 +4133,7 @@
       "outputs": [
         {
           "label": "SAMPLER",
+          "localized_name": "采样器",
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
@@ -3300,9 +4183,20 @@
       "flags": {},
       "order": 24,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "sigmas"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "Sigmas",
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
@@ -3338,17 +4232,37 @@
       "flags": {
         "collapsed": false
       },
-      "order": 61,
+      "order": 60,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "模型",
           "name": "model",
           "type": "MODEL",
           "link": 1154
+        },
+        {
+          "localized_name": "LoRA名称",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "模型强度",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -3384,17 +4298,38 @@
         90
       ],
       "flags": {},
-      "order": 71,
+      "order": 70,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "模型",
           "name": "model",
           "type": "MODEL",
           "link": 1174
+        },
+        {
+          "localized_name": "移位",
+          "name": "shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampling",
+          "name": "sampling",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "sampling"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "模型",
           "name": "MODEL",
           "type": "MODEL",
           "links": [
@@ -3422,26 +4357,64 @@
       "id": 690,
       "type": "ComfyCanvasEditor",
       "pos": [
-        -2530,
-        3530
+        -2430,
+        3470
       ],
       "size": [
         210,
         430
       ],
       "flags": {},
-      "order": 48,
+      "order": 47,
       "mode": 4,
       "inputs": [
         {
+          "localized_name": "image",
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
           "link": 1176
+        },
+        {
+          "localized_name": "session_id",
+          "name": "session_id",
+          "type": "STRING",
+          "widget": {
+            "name": "session_id"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "canvas_width",
+          "name": "canvas_width",
+          "type": "INT",
+          "widget": {
+            "name": "canvas_width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "canvas_height",
+          "name": "canvas_height",
+          "type": "INT",
+          "widget": {
+            "name": "canvas_height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "COMBO",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
         }
       ],
       "outputs": [
         {
+          "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
           "links": [
@@ -3452,16 +4425,19 @@
           ]
         },
         {
+          "localized_name": "mask",
           "name": "mask",
           "type": "MASK",
           "links": null
         },
         {
+          "localized_name": "session_id",
           "name": "session_id",
           "type": "STRING",
           "links": null
         },
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": null
@@ -3499,14 +4475,26 @@
       "flags": {},
       "order": 25,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": []
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -3572,16 +4560,28 @@
         220
       ],
       "flags": {},
-      "order": 32,
+      "order": 30,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": []
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -3613,16 +4613,37 @@
         330
       ],
       "flags": {},
-      "order": 33,
+      "order": 31,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": []
         },
         {
+          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": []
@@ -3654,16 +4675,28 @@
         220
       ],
       "flags": {},
-      "order": 34,
+      "order": 32,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": []
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -3695,16 +4728,28 @@
         220
       ],
       "flags": {},
-      "order": 35,
+      "order": 33,
       "mode": 4,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "prompt",
           "name": "prompt",
           "type": "STRING",
           "links": []
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -3736,7 +4781,7 @@
         160
       ],
       "flags": {},
-      "order": 37,
+      "order": 35,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -3766,13 +4811,13 @@
         1540
       ],
       "size": [
-        75.029296875,
+        140,
         30
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 38,
+      "order": 36,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3804,13 +4849,13 @@
         1710
       ],
       "size": [
-        898.30078125,
+        900,
         40
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 39,
+      "order": 37,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3841,13 +4886,13 @@
         1810
       ],
       "size": [
-        939.70703125,
+        940,
         40
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 40,
+      "order": 38,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3878,13 +4923,13 @@
         1460
       ],
       "size": [
-        1578.3984375,
+        1580,
         120
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 41,
+      "order": 39,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3915,13 +4960,13 @@
         1710
       ],
       "size": [
-        690.05859375,
+        700,
         40
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 42,
+      "order": 40,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3952,13 +4997,13 @@
         1610
       ],
       "size": [
-        921.23046875,
+        930,
         40
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 43,
+      "order": 41,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -3989,13 +5034,13 @@
         1610
       ],
       "size": [
-        798.1640625,
+        800,
         40
       ],
       "flags": {
         "allow_interaction": true
       },
-      "order": 44,
+      "order": 42,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4032,7 +5077,7 @@
       "flags": {
         "allow_interaction": true
       },
-      "order": 45,
+      "order": 43,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4067,16 +5112,28 @@
         230
       ],
       "flags": {},
-      "order": 46,
+      "order": 44,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
       "outputs": [
         {
+          "localized_name": "text",
           "name": "text",
           "type": "*",
           "links": []
         },
         {
+          "localized_name": "show_help",
           "name": "show_help",
           "type": "STRING",
           "links": []
@@ -4108,7 +5165,7 @@
         410
       ],
       "flags": {},
-      "order": 47,
+      "order": 45,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -4137,13 +5194,14 @@
       ],
       "size": [
         510,
-        289.9115880094637
+        290
       ],
       "flags": {},
-      "order": 68,
+      "order": 67,
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "text",
           "name": "text",
           "type": "STRING",
           "link": 1207
@@ -4151,6 +5209,7 @@
       ],
       "outputs": [
         {
+          "localized_name": "字符串",
           "name": "STRING",
           "shape": 6,
           "type": "STRING",
@@ -4161,6 +5220,106 @@
         "cnr_id": "comfyui-custom-scripts",
         "ver": "1.2.5",
         "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [
+        "，将图1中女性的胸部由原本较为平缓的形态改为明显更大、更丰满的胸型，同时让她所穿的缎面翻领衬衫前襟布料随之产生自然的张力与垂坠变化，前襟开口处因胸部撑起而呈现更饱满的弧度，布料褶皱与缎面高光随新的胸型自然延展，使衬衫的穿着效果真实贴合；在此基础上，完整保留她的面部特征与五官比例、温和的浅笑与直视镜头的眼神、向后盘起的低发髻与额侧散落的碎发、双耳佩戴的小巧耳钉，以及衬衫的款式、版型与面料光泽，人物的站姿、肩颈线条、手臂位置与在画面中的大小位置均与图1完全一致，背景的纯色影棚幕布与柔和均匀的正面布光也一并保持不变，整体保持原图的写实人像摄影风格与半身构图。"
+      ],
+      "widgets_values_named": {
+        "text_0": "，将图1中女性的胸部由原本较为平缓的形态改为明显更大、更丰满的胸型，同时让她所穿的缎面翻领衬衫前襟布料随之产生自然的张力与垂坠变化，前襟开口处因胸部撑起而呈现更饱满的弧度，布料褶皱与缎面高光随新的胸型自然延展，使衬衫的穿着效果真实贴合；在此基础上，完整保留她的面部特征与五官比例、温和的浅笑与直视镜头的眼神、向后盘起的低发髻与额侧散落的碎发、双耳佩戴的小巧耳钉，以及衬衫的款式、版型与面料光泽，人物的站姿、肩颈线条、手臂位置与在画面中的大小位置均与图1完全一致，背景的纯色影棚幕布与柔和均匀的正面布光也一并保持不变，整体保持原图的写实人像摄影风格与半身构图。"
+      }
+    },
+    {
+      "id": 724,
+      "type": "PoseAtlasLoader",
+      "pos": [
+        -2100,
+        3470
+      ],
+      "size": [
+        280,
+        420
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 4,
+      "inputs": [
+        {
+          "localized_name": "collection",
+          "name": "collection",
+          "type": "COMBO",
+          "widget": {
+            "name": "collection"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pose",
+          "name": "pose",
+          "type": "COMBO",
+          "widget": {
+            "name": "pose"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "render",
+          "name": "render",
+          "type": "COMBO",
+          "widget": {
+            "name": "render"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "invert_mask",
+          "name": "invert_mask",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "invert_mask"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            1208,
+            1209
+          ]
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "localized_name": "item_name",
+          "name": "item_name",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "mugicha-AI/ComfyUI-PoseAtlas",
+        "ver": "d0457110dd11a3c7a962d1dcba7ae353ef569aa4",
+        "Node name for S&R": "PoseAtlasLoader"
+      },
+      "widgets_values": [
+        "姿势",
+        "[性感全身] 站姿 / P001 S形站姿・胯部侧顶 / 正面",
+        "线稿",
+        false
+      ],
+      "widgets_values_named": {
+        "collection": "姿势",
+        "pose": "[性感全身] 站姿 / P001 S形站姿・胯部侧顶 / 正面",
+        "render": "线稿",
+        "invert_mask": false
       }
     },
     {
@@ -4176,14 +5335,14 @@
       ],
       "flags": {},
       "order": 26,
-      "mode": 0,
+      "mode": 4,
       "inputs": [],
       "outputs": [
         {
           "name": "model",
           "type": "VOSR2_MODEL",
           "links": [
-            1208
+            1210
           ]
         }
       ],
@@ -4211,13 +5370,13 @@
         280.25
       ],
       "flags": {},
-      "order": 82,
-      "mode": 0,
+      "order": 81,
+      "mode": 4,
       "inputs": [
         {
           "name": "model",
           "type": "VOSR2_MODEL",
-          "link": 1208
+          "link": 1210
         },
         {
           "name": "image",
@@ -4270,8 +5429,8 @@
         202
       ],
       "flags": {},
-      "order": 36,
-      "mode": 4,
+      "order": 34,
+      "mode": 0,
       "inputs": [
         {
           "localized_name": "torch_compile_args",
@@ -4355,7 +5514,7 @@
           "name": "SEEDVR2_DIT",
           "type": "SEEDVR2_DIT",
           "links": [
-            1209
+            1211
           ]
         }
       ],
@@ -4375,7 +5534,7 @@
       ]
     },
     {
-      "id": 724,
+      "id": 726,
       "type": "SeedVR2LoadVAEModel",
       "pos": [
         -2930,
@@ -4386,8 +5545,8 @@
         298
       ],
       "flags": {},
-      "order": 36,
-      "mode": 4,
+      "order": 34,
+      "mode": 0,
       "inputs": [
         {
           "localized_name": "torch_compile_args",
@@ -4511,7 +5670,7 @@
           "name": "SEEDVR2_VAE",
           "type": "SEEDVR2_VAE",
           "links": [
-            1210
+            1212
           ]
         }
       ],
@@ -4546,8 +5705,8 @@
         386
       ],
       "flags": {},
-      "order": 83,
-      "mode": 4,
+      "order": 82,
+      "mode": 0,
       "inputs": [
         {
           "localized_name": "image",
@@ -4559,13 +5718,13 @@
           "localized_name": "dit",
           "name": "dit",
           "type": "SEEDVR2_DIT",
-          "link": 1209
+          "link": 1211
         },
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "SEEDVR2_VAE",
-          "link": 1210
+          "link": 1212
         },
         {
           "localized_name": "seed",
@@ -4712,118 +5871,6 @@
         "cpu",
         false
       ]
-    },
-    {
-      "id": 702,
-      "type": "PoseAtlasLoader",
-      "pos": [
-        -2030,
-        3490
-      ],
-      "size": [
-        460,
-        610
-      ],
-      "flags": {},
-      "order": 30,
-      "mode": 4,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "image",
-          "type": "IMAGE",
-          "links": [
-            1198,
-            1200
-          ]
-        },
-        {
-          "name": "mask",
-          "type": "MASK",
-          "links": []
-        },
-        {
-          "name": "item_name",
-          "type": "STRING",
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "PoseAtlasLoader",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "input_ue_unconnectable": {},
-          "version": "8.0"
-        }
-      },
-      "widgets_values": [
-        "服饰",
-        "[服饰] 夏 / SUM-0038 连衣裙・藏青",
-        "线稿",
-        false
-      ],
-      "widgets_values_named": {
-        "collection": "服饰",
-        "pose": "[服饰] 夏 / SUM-0038 连衣裙・藏青",
-        "render": "线稿",
-        "invert_mask": false
-      }
-    },
-    {
-      "id": 703,
-      "type": "PoseAtlasLoader",
-      "pos": [
-        -2290,
-        3510
-      ],
-      "size": [
-        460,
-        610
-      ],
-      "flags": {},
-      "order": 31,
-      "mode": 4,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "image",
-          "type": "IMAGE",
-          "links": [
-            1197,
-            1199
-          ]
-        },
-        {
-          "name": "mask",
-          "type": "MASK",
-          "links": []
-        },
-        {
-          "name": "item_name",
-          "type": "STRING",
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "PoseAtlasLoader",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "input_ue_unconnectable": {},
-          "version": "8.0"
-        }
-      },
-      "widgets_values": [
-        "姿势",
-        "[标准全身] 站姿 / P019 站立・双臂上举伸展 / 正面",
-        "线稿",
-        false
-      ],
-      "widgets_values_named": {
-        "collection": "服饰",
-        "pose": "[服饰] 夏 / SUM-0038 连衣裙・藏青",
-        "render": "线稿",
-        "invert_mask": false
-      }
     }
   ],
   "links": [
@@ -5168,7 +6215,7 @@
       649,
       0,
       647,
-      6,
+      7,
       "INT"
     ],
     [
@@ -5208,7 +6255,7 @@
       649,
       0,
       681,
-      6,
+      7,
       "INT"
     ],
     [
@@ -5348,6 +6395,14 @@
       "IMAGE"
     ],
     [
+      1207,
+      577,
+      0,
+      723,
+      0,
+      "STRING"
+    ],
+    [
       743,
       478,
       0,
@@ -5380,19 +6435,11 @@
       "STRING"
     ],
     [
-      1143,
-      470,
-      0,
-      485,
-      4,
-      "IMAGE"
-    ],
-    [
       1144,
       490,
       0,
       485,
-      5,
+      6,
       "IMAGE"
     ],
     [
@@ -5400,7 +6447,7 @@
       607,
       0,
       485,
-      6,
+      7,
       "IMAGE"
     ],
     [
@@ -5408,7 +6455,15 @@
       608,
       0,
       485,
-      7,
+      8,
+      "IMAGE"
+    ],
+    [
+      1208,
+      724,
+      0,
+      485,
+      9,
       "IMAGE"
     ],
     [
@@ -5452,11 +6507,19 @@
       "IMAGE"
     ],
     [
+      1209,
+      724,
+      0,
+      569,
+      6,
+      "IMAGE"
+    ],
+    [
       1100,
       578,
       0,
       569,
-      9,
+      8,
       "STRING"
     ],
     [
@@ -5468,15 +6531,7 @@
       "INT"
     ],
     [
-      1207,
-      577,
-      0,
-      723,
-      0,
-      "STRING"
-    ],
-    [
-      1208,
+      1210,
       695,
       0,
       698,
@@ -5500,7 +6555,7 @@
       "IMAGE"
     ],
     [
-      1209,
+      1211,
       711,
       0,
       710,
@@ -5508,8 +6563,8 @@
       "SEEDVR2_DIT"
     ],
     [
-      1210,
-      724,
+      1212,
+      726,
       0,
       710,
       2,
@@ -5521,38 +6576,6 @@
       0,
       497,
       0,
-      "IMAGE"
-    ],
-    [
-      1198,
-      702,
-      0,
-      485,
-      9,
-      "IMAGE"
-    ],
-    [
-      1200,
-      702,
-      0,
-      569,
-      7,
-      "IMAGE"
-    ],
-    [
-      1197,
-      703,
-      0,
-      485,
-      8,
-      "IMAGE"
-    ],
-    [
-      1199,
-      703,
-      0,
-      569,
-      6,
       "IMAGE"
     ]
   ],
@@ -5717,25 +6740,17 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.5730855330116931,
+      "scale": 0.8390545288824087,
       "offset": [
-        3212.2655563285302,
-        -1696.6311965966368
+        651.6544385106731,
+        -1851.5395763908991
       ]
     },
-    "frontendVersion": "1.59.1",
+    "frontendVersion": "1.55.17",
     "VHS_latentpreview": false,
     "VHS_latentpreviewrate": 0,
     "VHS_MetadataImage": false,
     "VHS_KeepIntermediate": true
   },
-  "version": 0.4,
-  "seed_widgets": {
-    "482": 0,
-    "584": 0,
-    "647": 1,
-    "681": 1,
-    "698": 1,
-    "710": 1
-  }
+  "version": 0.4
 }

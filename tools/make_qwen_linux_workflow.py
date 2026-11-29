@@ -154,8 +154,9 @@ up["outputs"][0]["links"] = s_out
 # ---- 3b. galleries -> PoseAtlas (costume 702, pose 703)
 for gid, typ, coll, item in ((702, "CostumeGallery", "服饰", "[服饰] 夏 / SUM-0038 连衣裙・藏青"),
                              (703, "PoseGallery", "姿势", "[标准全身] 站姿 / P019 站立・双臂上举伸展 / 正面")):
-    g = nodes[gid]
-    assert g["type"] == typ
+    g = nodes.get(gid)
+    if g is None or g["type"] != typ:      # the author's newer copy already uses one PoseAtlas node
+        continue
     outs = list(g["outputs"][0]["links"] or [])
     targets = [(l[0], l[3], l[4]) for l in d["links"] if l[0] in outs]
     gmode, gpos = g.get("mode", 4), g["pos"]
