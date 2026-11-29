@@ -147,7 +147,8 @@ https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler|ComfyUI-SeedVR2_VideoUpsca
 LLAMA_WHEEL=https://github.com/JamePeng/llama-cpp-python/releases/download/v0.3.46-cu128-linux-20260808/llama_cpp_python-0.3.46+cu128-cp312-cp312-linux_x86_64.whl
 
 vpip() { PIP_CONSTRAINT=/tmp/h3md-constraints.txt "$VENV/bin/python" -m pip install --disable-pip-version-check -q "$@" </dev/null >>"$LOG" 2>&1; }
-has_dist() { "$VENV/bin/python" -m pip show -q "$1" >/dev/null 2>&1; }
+# installed in the venv itself (the image's own system packages are visible too, but are not ours to touch)
+has_dist() { "$VENV/bin/python" -m pip list --local --format=freeze 2>/dev/null | grep -qi "^$1=="; }
 
 qwen_setup() {
   local url name dst
