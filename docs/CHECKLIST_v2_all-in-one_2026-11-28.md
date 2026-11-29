@@ -82,9 +82,23 @@ tl2012tl 的 TE-Speed-VOSR2、TE-Speed-SeedVR2、TE_MAN 都是编译好的 Windo
 8. **真机测试（花钱）**：先报价，用户同意后开一台 4090，测：三个工作流都在、微表情工作台界面在 RunPod 上正常显示、Qwen 开关一次。测完关机删机。
 9. 推送到 main（模板拉的是 main 上的脚本，所以测过才推）；更新本清单结果。
 
+## 3b. 17:05 已实现（分支 all-in-one）
+
+| 项目 | 做法 |
+|---|---|
+| Linux 版 Qwen 工作流 | workflows/Qwen_Image_2.1_AIO_Edit.json：TE-Speed-VOSR2 → 官方 VOSR2ModelLoader + VOSR2Upscale（倍率 1、tile 512/32、VAE tile 1024/32、wavelet，同原设置）；TE-Speed-SeedVR2 → 官方 DiT 加载 + VAE 加载 + SeedVR2VideoUpscaler（仍旁路；2160、lab）；删 TE 文字显示（用户 16:57）和 CRT 计时器；主模型改 UC int8_convrot。其余节点、连线、分组、LoRA 原样。连线前后对应已脚本校验 |
+| 本机核对用副本 | D:\Comfy-Desktop\ComfyUI-Shared\output\Qwen_Image_2.1_AIO_Edit_Runpod_check.json |
+| 节点包安装 | 15 个包；首次开机脚本先替 /start.sh 做它自己的两步（复制 baked ComfyUI、同样方式建 venv），依赖装进卷上的持久 venv，带镜像的 torch 锁定 + numpy 锁定；每包成功后打标记，下次开机跳过 |
+| 同名模块冲突 | 装完后 opencv 只留 contrib 版、onnxruntime 只留 GPU 版 |
+| 提示词增强 | llama-cpp-python 0.3.46 cu128 cp312 Linux 轮子（地址核对 200） |
+| 下载清单 | Qwen 15 个文件 52.4 GB，22 个新地址逐个核对大小全部一致；VOSR2 的 DINOv2 由节点首次使用时自己下载转换 |
+| 风格 LoRA | 不下载（Civitai 页本来就不含；rgthree 遇到缺的会跳过不报错） |
+| 说明 | README（英文 + 中文段）、TEMPLATE_SETTINGS 已更新；Qwen 开时硬盘建议 200 GB |
+
 ## 4. 变更记录
 
 - 2026-11-28 16:10 清单建立。
 - 2026-11-28 16:20 分支 all-in-one：完成第 2–4 步（工作流改为列表复制；装微表情包；LivePortrait 5 个权重排在下载清单最前面，几秒就到位，避免工作台首次打开时自己去下；放入 Ref Splice 和微表情工作流；新开关 H3MD_EXPRESSION 默认 1，H3MD_QWEN_IMAGE 先占位默认 0）。bash -n 通过，清单输出核对过。main 未动，模板不受影响。
 - 卡在第 1/5 步：需要读到 Qwen2.1 image editor.json。
 - 2026-11-28 16:35 Qwen 来源查清（见 2b）；还差旁路模型来源 + 15 个节点包的依赖检查。
+- 2026-11-28 17:05 第 1–7 步完成（见 3b）。等：用户本机打开核对副本有没有红框；然后报价真机测试。

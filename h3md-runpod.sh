@@ -20,7 +20,9 @@
 #   H3MD_MOTION_COPY   1 = TARA motion-copy LoRA                   (default: 0)
 #   H3MD_FACE_REFINE   1 = SAM 3.1 for face refine                 (default: 0)
 #   H3MD_EXPRESSION    1 = H3MD Expression Studio + LivePortrait weights (default: 1)
-#   H3MD_QWEN_IMAGE    1 = Qwen Image 2.1 editing (large download)  (default: 0)
+#   H3MD_QWEN_IMAGE    1 = Qwen Image 2.1 all-in-one edit workflow: 14 node packs, their pip
+#                      dependencies and ~52 GB of models (first boot takes longer) (default: 0)
+#   H3MD_SCRIPTS_REF   branch of runpod-h3md to fetch extra files from  (default: main)
 #   H3MD_SKIP_MODELS   1 = install the nodes only                  (default: 0)
 #   COMFYUI_PASSWORD   ComfyUI login password, 12+ characters. Not set = one is made and
 #                      printed in this log.
@@ -47,6 +49,10 @@ H3MD_MOTION_COPY="${H3MD_MOTION_COPY:-0}"
 H3MD_FACE_REFINE="${H3MD_FACE_REFINE:-0}"
 H3MD_EXPRESSION="${H3MD_EXPRESSION:-1}"
 H3MD_QWEN_IMAGE="${H3MD_QWEN_IMAGE:-0}"
+H3MD_SCRIPTS_REF="${H3MD_SCRIPTS_REF:-main}"
+SCRIPTS_RAW=https://raw.githubusercontent.com/1113800942/runpod-h3md/$H3MD_SCRIPTS_REF
+VENV=$COMFY/.venv-cu128
+QWEN_WF="Qwen_Image_2.1_AIO_Edit.json"
 H3MD_SKIP_MODELS="${H3MD_SKIP_MODELS:-0}"
 
 HF=https://huggingface.co
@@ -117,6 +123,88 @@ case "$H3MD_TEXT_ENCODER" in
   4b|both) install_pack "$CLIPPROJ_REPO" "ComfyUI-ClipProj" ;;
 esac
 
+# ---------------------------------------------------------------- 1b. Qwen Image 2.1 (optional)
+# The Qwen workflow needs node packs with pip dependencies. They go into the persistent venv on the
+# volume, so they are installed once and survive Stop -> Start. On the first boot the script does the
+# two first-time steps of the image's /start.sh itself (copy the baked ComfyUI, create the venv the same
+# way), so /start.sh then just uses them and ComfyUI loads every pack on its very first start.
+# Runtime pip installs keep the image's torch pins (/opt/comfyui-runtime-constraints.txt) plus numpy.
+QWEN_PACKS="https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes|ComfyUI_Comfyroll_CustomNodes
+https://github.com/pythongosssss/ComfyUI-Custom-Scripts|ComfyUI-Custom-Scripts
+https://github.com/kijai/ComfyUI-KJNodes|ComfyUI-KJNodes
+https://github.com/rgthree/rgthree-comfy|rgthree-comfy
+https://github.com/WASasquatch/was-node-suite-comfyui|was-node-suite-comfyui
+https://github.com/chflame163/ComfyUI_LayerStyle|ComfyUI_LayerStyle
+https://github.com/Fannovel16/comfyui_controlnet_aux|comfyui_controlnet_aux
+https://github.com/xiaowuapple-pixel/ComfyUI-Prompt-Enhancer|ComfyUI-Prompt-Enhancer
+https://github.com/T8mars/Comfyui-Qwen-Image-2.1-MultiAngle-T8|Comfyui-Qwen-Image-2.1-MultiAngle-T8
+https://github.com/T8mars/Comfyui-Qwen-Image-2.1-Fun-Controlnet-Union-T8|Comfyui-Qwen-Image-2.1-Fun-Controlnet-Union-T8
+https://github.com/Zlata-Salyukova/Comfy-Canvas|Comfy-Canvas
+https://github.com/wangweihong/comfyui-costume-gallery|comfyui-costume-gallery
+https://github.com/wangweihong/comfyui-pose-gallery|comfyui-pose-gallery
+https://github.com/ylchen333/ComfyUI-VOSR2|ComfyUI-VOSR2
+https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler|ComfyUI-SeedVR2_VideoUpscaler"
+LLAMA_WHEEL=https://github.com/JamePeng/llama-cpp-python/releases/download/v0.3.46-cu128-linux-20260808/llama_cpp_python-0.3.46+cu128-cp312-cp312-linux_x86_64.whl
+
+vpip() { PIP_CONSTRAINT=/tmp/h3md-constraints.txt "$VENV/bin/python" -m pip install --disable-pip-version-check -q "$@" </dev/null >>"$LOG" 2>&1; }
+has_dist() { "$VENV/bin/python" -m pip show -q "$1" >/dev/null 2>&1; }
+
+qwen_setup() {
+  local url name dst
+  if [ ! -d "$COMFY" ] && [ -d "$BAKED" ]; then
+    say "first boot: copying the baked ComfyUI to the volume (as /start.sh would)"
+    mkdir -p "$(dirname "$COMFY")" && cp -r "$BAKED" "$COMFY"
+  fi
+  if [ ! -d "$VENV" ]; then
+    say "first boot: creating the ComfyUI venv (as /start.sh would)"
+    ( cd "$COMFY" && python3.12 -m venv --system-site-packages "$VENV" && "$VENV/bin/python" -m ensurepip ) </dev/null >>"$LOG" 2>&1 \
+      || { say "ERROR: could not create the venv - Qwen packs skipped"; return 1; }
+  fi
+  cat /opt/comfyui-runtime-constraints.txt > /tmp/h3md-constraints.txt 2>/dev/null || : > /tmp/h3md-constraints.txt
+  "$VENV/bin/python" -c "import numpy; print('numpy==' + numpy.__version__)" >> /tmp/h3md-constraints.txt 2>/dev/null
+
+  while IFS='|' read -r url name; do
+    [ -n "$url" ] || continue
+    install_pack "$url" "$name" || continue
+    dst="$COMFY/custom_nodes/$name"
+    if [ -f "$dst/requirements.txt" ] && [ ! -f "$dst/.h3md_deps_ok" ]; then
+      say "pip: $name"
+      if vpip -r "$dst/requirements.txt"; then touch "$dst/.h3md_deps_ok"
+      else say "WARNING: some dependencies of $name did not install (see $LOG); ComfyUI starts anyway"; fi
+    fi
+  done <<EOF
+$QWEN_PACKS
+EOF
+
+  # Prompt enhancer (GGUF): CUDA 12.8 build of llama-cpp-python, as its README prescribes.
+  if ! "$VENV/bin/python" -c "import llama_cpp" >/dev/null 2>&1; then
+    say "pip: llama-cpp-python 0.3.46 cu128 (prompt enhancer)"
+    vpip "llama-cpp-python @ $LLAMA_WHEEL" || say "WARNING: llama-cpp-python did not install - the prompt enhancer will not run"
+  fi
+
+  # Packs pull different builds of the same module. One of each, or the module breaks:
+  # cv2 - LayerStyle needs the contrib build (a superset); onnxruntime - keep the GPU build.
+  if has_dist opencv-contrib-python && { has_dist opencv-python || has_dist opencv-python-headless; }; then
+    say "pip: keeping only opencv-contrib-python"
+    "$VENV/bin/python" -m pip uninstall -y -q opencv-python opencv-python-headless </dev/null >>"$LOG" 2>&1
+    vpip --force-reinstall --no-deps "opencv-contrib-python==$("$VENV/bin/python" -m pip show opencv-contrib-python 2>/dev/null | awk '/^Version:/{print $2}')"
+  fi
+  if has_dist onnxruntime-gpu && has_dist onnxruntime; then
+    say "pip: keeping only onnxruntime-gpu"
+    "$VENV/bin/python" -m pip uninstall -y -q onnxruntime </dev/null >>"$LOG" 2>&1
+    vpip --force-reinstall --no-deps "onnxruntime-gpu==$("$VENV/bin/python" -m pip show onnxruntime-gpu 2>/dev/null | awk '/^Version:/{print $2}')"
+  fi
+
+  # The Qwen workflow (Linux edition of the author's Civitai workflow; ships in this repo).
+  mkdir -p "$COMFY/user/default/workflows"
+  if [ ! -f "$COMFY/user/default/workflows/$QWEN_WF" ]; then
+    curl -fsSL --retry 5 -o "$COMFY/user/default/workflows/$QWEN_WF" "$SCRIPTS_RAW/workflows/$QWEN_WF" </dev/null \
+      || { say "WARNING: could not download the Qwen workflow"; rm -f "$COMFY/user/default/workflows/$QWEN_WF"; }
+  fi
+  say "Qwen Image 2.1 packs done"
+}
+if [ "$H3MD_QWEN_IMAGE" = "1" ]; then qwen_setup; fi
+
 # ---------------------------------------------------------------- 2. models
 # One line per file: <models subfolder>|<file name on disk>|<url>|<size in bytes>
 manifest() {
@@ -159,6 +247,25 @@ EOF
   fi
   if [ "$H3MD_MOTION_COPY" = "1" ]; then
     echo "loras|minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors|$HF/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/loras/minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors|126417912"
+  fi
+  if [ "$H3MD_QWEN_IMAGE" = "1" ]; then
+    # Qwen Image 2.1 all-in-one edit: main path first, then the parts the workflow keeps bypassed
+    # (ControlNet, AnyAngle, SeedVR2). VOSR2's DINOv2 file is fetched and converted by its node on first use.
+    echo "diffusion_models|qwen-image-2.1-UC-int8_convrot.safetensors|$HF/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-int8_convrot.safetensors|7256796840"
+    echo "text_encoders|qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors|$HF/craftingmod/Qwen3-VL-8B-Heretic-INT8/resolve/main/qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors|10979853342"
+    echo "vae|qwen_image_2.1_vae_bf16.safetensors|$HF/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors|675509688"
+    echo "loras|Qwqen21 2 step lora v1.5 pytorch_lora_weights_v1_5.safetensors|$HF/linoyts/Qwen-Image-2.1-DMD2-2steps/resolve/main/pytorch_lora_weights_v1_5.safetensors|67144520"
+    echo "LLM/qwenimage-pe|pe_t2i_heretic-Q4_K_M.gguf|$HF/pottokao/Qwen-Image-2.1-PE-T2I-Heretic-GGUF/resolve/main/pe_t2i_heretic-Q4_K_M.gguf|5891334688"
+    echo "LLM/qwenimage-pe|pe_i2i_heretic-Q4_K_M.gguf|$HF/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF/resolve/main/pe_i2i_heretic-Q4_K_M.gguf|5891334720"
+    echo "LLM/qwenimage-pe|pe_i2i_heretic.mmproj-bf16.gguf|$HF/pottokao/Qwen-Image-2.1-PE-I2I-Heretic-GGUF/resolve/main/pe_i2i_heretic.mmproj-bf16.gguf|921704608"
+    echo "vosr2/VOSR2|args.json|$HF/CSWRY/VOSR/resolve/main/VOSR2/args.json|816"
+    echo "vosr2/VOSR2/checkpoints|ema_model.safetensors|$HF/CSWRY/VOSR/resolve/main/VOSR2/checkpoints/ema_model.safetensors|5576385424"
+    echo "vosr2/VOSR2/Qwen-Image-vae-2d|config.json|$HF/CSWRY/VOSR/resolve/main/Qwen-Image-vae-2d/config.json|811"
+    echo "vosr2/VOSR2/Qwen-Image-vae-2d|diffusion_pytorch_model.safetensors|$HF/CSWRY/VOSR/resolve/main/Qwen-Image-vae-2d/diffusion_pytorch_model.safetensors|178418892"
+    echo "controlnet|Qwen-Image-2.1-Fun-Controlnet-Union-ComfyUI.safetensors|$HF/t8star/Qwen-Image-2.1-Fun-Controlnet-Union-Comfy/resolve/main/Qwen-Image-2.1-Fun-Controlnet-Union-ComfyUI.safetensors|7550980272"
+    echo "loras|QI2.1_AnyAngle.safetensors|$HF/lilylilith/QI_2.1_AnyAngle/resolve/main/QI2.1_AnyAngle.safetensors|119590312"
+    echo "SEEDVR2|seedvr2_ema_3b_fp16.safetensors|$HF/numz/SeedVR2_comfyUI/resolve/main/seedvr2_ema_3b_fp16.safetensors|6783018808"
+    echo "SEEDVR2|ema_vae_fp16.safetensors|$HF/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors|501324814"
   fi
   if [ "$H3MD_FACE_REFINE" = "1" ]; then
     echo "checkpoints|sam3.1_multiplex_fp16.safetensors|$HF/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors|1745546848"
