@@ -59,6 +59,17 @@
 节点包（共 15 个，都要装，工作流才不出红框）：Comfyroll、Custom-Scripts、KJNodes、xiaowuapple-pixel/ComfyUI-Prompt-Enhancer（提示词增强 GGUF）、controlnet_aux、LayerStyle、T8 MultiAngle、T8 Fun-Controlnet-Union、rgthree、WAS、CRT-Nodes（计时器）、Comfy-Canvas、tl2012tl 的 TE-Speed-VOSR2 / TE-Speed-SeedVR2 / TE_MAN（文字显示、服装/姿势图库）。
 风险：controlnet_aux、LayerStyle、WAS 的 pip 依赖多，可能和官方镜像的 torch 冲突 → 装之前逐个查 requirements，有冲突先报告。
 
+### 2c. 16:55 新发现：有 3 个节点包只有 Windows 版
+
+tl2012tl 的 TE-Speed-VOSR2、TE-Speed-SeedVR2、TE_MAN 都是编译好的 Windows 文件（.pyd，README 写明只支持 Windows x64），在 RunPod（Linux）上加载不了。工作流里 TE-Speed-VOSR2 那三个节点是开着的（主流程），SeedVR2 和文字显示是旁路的。
+另外 CRT-Nodes（只为一个计时器节点）依赖很重（whisper、omnivoice、ultralytics 等），可能动到 torch。
+服装 / 姿势图库来自 wangweihong/comfyui-costume-gallery、comfyui-pose-gallery：纯 Python，Linux 能用（仓库分别 2.9 GB、1.4 GB，自带图库）。
+提示词增强：xiaowuapple-pixel/ComfyUI-Prompt-Enhancer + JamePeng 的 llama-cpp-python 0.3.46 cu128 Linux 预编译轮子（和镜像的 CUDA 12.8 对得上），GGUF 放 models/LLM/qwenimage-pe/。
+旁路模型来源：ControlNet union = t8star/Qwen-Image-2.1-Fun-Controlnet-Union-Comfy（大小一致）；AnyAngle = lilylilith/QI_2.1_AnyAngle；SeedVR2 3b fp16 + ema_vae = numz/SeedVR2_comfyUI。
+备选主模型 bf16 / turbo：不下（用户 16:44）。
+
+建议：模板里放一份"Linux 版"工作流 —— TE-Speed-VOSR2 换成官方 ComfyUI-VOSR2（ylchen333），TE-Speed-SeedVR2 换成官方 SeedVR2（numz/ComfyUI-SeedVR2_VideoUpscaler），文字显示换 pysssss ShowText，删掉计时器。用户本机两个官方包都装着，可以先在本机打开核对没有红框。待用户同意。
+
 ## 3. 行动计划（先全局、后单项）
 
 1. 读 Qwen 工作流 → 列出模型 / 节点包 / 许可证，检查依赖会不会和导演台冲突。
