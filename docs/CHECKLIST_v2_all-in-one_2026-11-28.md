@@ -106,3 +106,10 @@ tl2012tl 的 TE-Speed-VOSR2、TE-Speed-SeedVR2、TE_MAN 都是编译好的 Windo
 - 2026-11-28 17:30 服装 / 姿势图库（wangweihong 两个包，用户本机没装）改用 ComfyUI-PoseAtlas（MIT，用户本机已装；一个包含姿势 + 服饰 + 肖像三套图库）：工作流里 702 / 703 换成两个 PoseAtlasLoader（服饰 / 姿势），位置、连线目标、旁路状态不变；节点包变 14 个，少下 4.3 GB；开机后台用它自带脚本下缩略图 + 姿势和服饰原图（肖像原图 4.6 GB 不下）。
 - 2026-11-28 17:40 源工作流改为用户 17:27 刚改好的本机版（D:\Comfy-Desktop\ComfyUI-Installs\ComfyUI (1)\ComfyUI\user\default\workflows\qwen_image_2_1_图片编辑+官方提示词增强.json）：与 EP07 相比只差两个图库节点换成**一个** PoseAtlas 节点（姿势 / 服饰 / 肖像三合一，连到文本编码和提示词增强各一个图片口）。按这份的开关状态：VOSR2 旁路、SeedVR2 开启。Linux 版 84 个节点、88 条连线，校验通过。
 - 2026-11-28 18:05 真机测试中发现（用户截图）：**H3MD Expression 0.8.0 示例工作流的分组标题中文是乱码**（UTF-8 被当成 cp1252 存了）。E 盘发布副本和 D 盘安装已修好；GitHub main 已推（2e0b471，用户 18:10 同意）。用户截图里的其他红框：模型还在下载（缺模型提示是正常的）；Ref Splice 的 Load Video 是占位文件名 your_source_video.mp4（本机一样，需用户自己拖视频进去）。
+- 2026-11-28 18:38 真机测试（Pod vfptygmalnzjt1，RTX 4090 Secure $0.89/h，EUR-IS-2，200 GB）：
+  - 首次开机：节点包 + pip 6 分钟；模型 114 GB 约 41 分钟下完（约 70 MB/s；含旧脚本里 PoseAtlas 挡了 3 分钟）；GGUF→BF16 转换 1 分 47 秒；转出文件表头哈希 530a2eae… 和抽样数据哈希与用户本机一致。
+  - ComfyUI 节点表核对：Qwen 工作流 84 个节点全部存在；微表情、Ref Splice 无缺失。llama-cpp-python、opencv-contrib（含 ximgproc）、onnxruntime-gpu（CUDA/TensorRT provider）在 venv 里都能 import。
+  - 关机→开机：16 个包"已安装"跳过，模型 0 GB 待下，ComfyUI 约 1 分钟起来。顺手修：opencv 清理只看 venv 自己的包（3bad025），不再每次开机重做。
+  - 修掉的问题：llama-cpp-python --no-deps（d7c8265）；PoseAtlas 图片后台下（d7c8265）；微表情示例工作流标题乱码（Expression main 2e0b471）。
+  - 旧问题（与本次无关，待查）：H3MD Director simple 里 BFSMiniMaxH3NativeTemporal 节点在模板机上缺失（BFSNodes 未装）。
+  - 待用户：浏览器里拖微表情滑条看即时效果；Qwen 跑一张图（含提示词增强）。Pod 已暂停（只算存储费），用户回来后再开。
