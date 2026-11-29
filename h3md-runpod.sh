@@ -179,7 +179,10 @@ EOF
   # Prompt enhancer (GGUF): CUDA 12.8 build of llama-cpp-python, as its README prescribes.
   if ! "$VENV/bin/python" -c "import llama_cpp" >/dev/null 2>&1; then
     say "pip: llama-cpp-python 0.3.46 cu128 (prompt enhancer)"
-    vpip "llama-cpp-python @ $LLAMA_WHEEL" || say "WARNING: llama-cpp-python did not install - the prompt enhancer will not run"
+    # --no-deps: the wheel's metadata caps numpy at 2.3.2, below the image's numpy; it runs with the image's numpy
+    # (checked on a pod 2026-11-28), and downgrading numpy under every other package is the bigger risk.
+    { vpip --no-deps "llama-cpp-python @ $LLAMA_WHEEL" && vpip diskcache jinja2; } \
+      || say "WARNING: llama-cpp-python did not install - the prompt enhancer will not run"
   fi
 
   # Packs pull different builds of the same module. One of each, or the module breaks:
@@ -329,13 +332,16 @@ EOF
   # all thumbnails (~59 MB) plus full-size poses and outfits. Portrait originals (4.6 GB) are left out.
   pa="$COMFY/custom_nodes/ComfyUI-PoseAtlas"
   if [ "$H3MD_QWEN_IMAGE" = "1" ] && [ -f "$pa/scripts/download_images.py" ] && [ ! -f "$pa/.h3md_images_ok" ]; then
-    say "PoseAtlas: downloading gallery pictures"
-    if ( cd "$pa" && python3 scripts/download_images.py && python3 scripts/download_images.py --full --only pose \
-         && python3 scripts/download_images.py --full --only costume ) </dev/null >>"$LOG" 2>&1; then
-      touch "$pa/.h3md_images_ok"
-    else
-      say "WARNING: some PoseAtlas pictures did not download (see $LOG); restart the pod to retry"
-    fi
+    # in its own background job: thousands of small files, it must not hold up the model downloads
+    say "PoseAtlas: downloading gallery pictures in the background (log: /workspace/poseatlas-images.log)"
+    (
+      if ( cd "$pa" && python3 scripts/download_images.py && python3 scripts/download_images.py --full --only pose \
+           && python3 scripts/download_images.py --full --only costume ) </dev/null >/workspace/poseatlas-images.log 2>&1; then
+        touch "$pa/.h3md_images_ok"; say "PoseAtlas pictures ready"
+      else
+        say "WARNING: some PoseAtlas pictures did not download (see /workspace/poseatlas-images.log); restart the pod to retry"
+      fi
+    ) &
   fi
 
   if [ "$H3MD_SKIP_MODELS" = "1" ]; then
