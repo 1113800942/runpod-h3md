@@ -86,7 +86,7 @@ tl2012tl 的 TE-Speed-VOSR2、TE-Speed-SeedVR2、TE_MAN 都是编译好的 Windo
 
 | 项目 | 做法 |
 |---|---|
-| Linux 版 Qwen 工作流 | workflows/Qwen_Image_2.1_AIO_Edit.json：TE-Speed-VOSR2 → 官方 VOSR2ModelLoader + VOSR2Upscale（倍率 1、tile 512/32、VAE tile 1024/32、wavelet，同原设置）；TE-Speed-SeedVR2 → 官方 DiT 加载 + VAE 加载 + SeedVR2VideoUpscaler（仍旁路；2160、lab）；删 TE 文字显示（用户 16:57）和 CRT 计时器；主模型改 UC int8_convrot。其余节点、连线、分组、LoRA 原样。连线前后对应已脚本校验 |
+| Linux 版 Qwen 工作流 | workflows/Qwen_Image_2.1_AIO_Edit.json：TE-Speed-VOSR2 → 官方 VOSR2ModelLoader + VOSR2Upscale（倍率 1、tile 512/32、VAE tile 1024/32、wavelet，同原设置）；TE-Speed-SeedVR2 → 官方 DiT 加载 + VAE 加载 + SeedVR2VideoUpscaler（仍旁路；2160、lab）；删 TE 文字显示（用户 16:57）和 CRT 计时器；主模型保持 UC BF16（17:20 改正）。其余节点、连线、分组、LoRA 原样。连线前后对应已脚本校验 |
 | 本机核对用副本 | D:\Comfy-Desktop\ComfyUI-Shared\output\Qwen_Image_2.1_AIO_Edit_Runpod_check.json |
 | 节点包安装 | 15 个包；首次开机脚本先替 /start.sh 做它自己的两步（复制 baked ComfyUI、同样方式建 venv），依赖装进卷上的持久 venv，带镜像的 torch 锁定 + numpy 锁定；每包成功后打标记，下次开机跳过 |
 | 同名模块冲突 | 装完后 opencv 只留 contrib 版、onnxruntime 只留 GPU 版 |
@@ -102,3 +102,4 @@ tl2012tl 的 TE-Speed-VOSR2、TE-Speed-SeedVR2、TE_MAN 都是编译好的 Windo
 - 卡在第 1/5 步：需要读到 Qwen2.1 image editor.json。
 - 2026-11-28 16:35 Qwen 来源查清（见 2b）；还差旁路模型来源 + 15 个节点包的依赖检查。
 - 2026-11-28 17:05 第 1–7 步完成（见 3b）。等：用户本机打开核对副本有没有红框；然后报价真机测试。
+- 2026-11-28 17:20 **改正**（用户 17:10）：主模型不能换 int8 —— 2 步加速 LoRA 是在 BF16 上调的。改为：开机下载公开的 UC BF16 GGUF（14.23 GB），用 tools/gguf_bf16_to_safetensors.py（纯标准库）原样转成 qwen-image-2.1-UC-BF16_bf16.safetensors，再删 GGUF；工作流的主模型名恢复原样。核对：转出来的表头（297 个张量的名字、BF16、形状、偏移）与用户本机文件的表头哈希完全一致（530a2eae…）；抽三个张量（第一个、中间、最后一个）各 64 KB 字节哈希也一致。Qwen 下载变为 59.4 GB，转换时多占 14 GB；200 GB 硬盘仍够。

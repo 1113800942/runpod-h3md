@@ -12,7 +12,7 @@ Status legend: [verified] read or run today - [planned] my choice, not yet run o
 | Container disk | 30 GB | [open] official uses 150 GB; confirm the smaller size in the test |
 | Volume | 120 GB at /workspace | [planned] default models 61.1 GB + ComfyUI + cache + outputs |
 | Env | COMFYUI_PASSWORD (user fills in, 12+ chars), H3MD_TEXT_ENCODER=32b, H3MD_STYLE_LORAS=1, H3MD_MOTION_COPY=0, H3MD_FACE_REFINE=0, H3MD_EXPRESSION=1, H3MD_QWEN_IMAGE=0 | [planned] v2 adds the last two |
-| Volume with Qwen | 200 GB (default 62.2 GB + Qwen 52.4 GB = 114.6 GB of models, + venv packages, node packs 4.5 GB, outputs) | [planned] v2 |
+| Volume with Qwen | 200 GB (default 62.2 GB + Qwen 59.4 GB = 121.6 GB of models, +14 GB briefly while the GGUF is converted, + venv packages, node packs 4.5 GB, outputs) | [planned] v2 |
 | Recommended GPUs | RTX 4090, RTX 5090, L40S, RTX 6000 Ada, A40 | [planned] |
 | Min VRAM | 24 GB | [planned] H3MD supports 16 GB, 24 GB+ recommended |
 

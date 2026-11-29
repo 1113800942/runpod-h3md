@@ -17,7 +17,7 @@ No Runpod account yet? See **New to Runpod?** at the bottom first.
 
 1. **GPU**: 24 GB VRAM or more (RTX 4090, RTX 5090, or a 48 GB card). 16 GB is the minimum H3MD supports.
 2. **Password** (optional): add `COMFYUI_PASSWORD` (12+ characters) under *Environment Variables*. If you skip it, a password is made for you and printed in the pod's **Logs** (`[h3md] ... ComfyUI login`).
-3. Keep the **volume at 120 GB** (the models take about 62 GB) and click **Deploy**. Want Qwen Image 2.1 too? Add `H3MD_QWEN_IMAGE=1` and make the volume **200 GB** (about 115 GB of models; the first start also installs its node packs, a few minutes longer).
+3. Keep the **volume at 120 GB** (the models take about 62 GB) and click **Deploy**. Want Qwen Image 2.1 too? Add `H3MD_QWEN_IMAGE=1` and make the volume **200 GB** (about 122 GB of models; the first start also installs its node packs, a few minutes longer).
 4. Open **Logs** and wait for these two lines:
    - `ComfyUI is READY on port 8188` - the interface is up;
    - `[h3md] ... ALL MODELS READY` - the models are in place. About 5 minutes.
@@ -49,7 +49,7 @@ To write your own shots, use the prompt guide that ships with H3MD: `custom_node
 | `H3MD_MOTION_COPY` | `0` | `1` also downloads the TARA motion-copy LoRA (install ComfyUI-BFSNodes from the Extensions manager) |
 | `H3MD_FACE_REFINE` | `0` | `1` also downloads SAM 3.1 for face refine (the refine node pack is installed from the Extensions manager) |
 | `H3MD_EXPRESSION` | `1` | H3MD Expression Studio and its face models (0.5 GB) |
-| `H3MD_QWEN_IMAGE` | `0` | `1` adds the Qwen Image 2.1 all-in-one edit workflow: its 15 node packs and about 52 GB of models, including the parts the workflow keeps switched off (ControlNet, AnyAngle, SeedVR2). Use a 200 GB volume. Style LoRAs are not included (the workflow skips missing ones) |
+| `H3MD_QWEN_IMAGE` | `0` | `1` adds the Qwen Image 2.1 all-in-one edit workflow: its 15 node packs and about 59 GB of models (the main model arrives as a BF16 GGUF and is turned into the BF16 safetensors the workflow loads), including the parts the workflow keeps switched off (ControlNet, AnyAngle, SeedVR2). Use a 200 GB volume. Style LoRAs are not included (the workflow skips missing ones) |
 | `H3MD_UPDATE` | `0` | `1` updates H3MD to the newest version on every start |
 | `H3MD_REF` | `main` | H3MD branch or tag to install |
 | `HF_TOKEN` | - | Optional Hugging Face token |

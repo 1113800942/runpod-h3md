@@ -53,6 +53,7 @@ H3MD_SCRIPTS_REF="${H3MD_SCRIPTS_REF:-main}"
 SCRIPTS_RAW=https://raw.githubusercontent.com/1113800942/runpod-h3md/$H3MD_SCRIPTS_REF
 VENV=$COMFY/.venv-cu128
 QWEN_WF="Qwen_Image_2.1_AIO_Edit.json"
+QWEN_UNET="qwen-image-2.1-UC-BF16_bf16.safetensors"
 H3MD_SKIP_MODELS="${H3MD_SKIP_MODELS:-0}"
 
 HF=https://huggingface.co
@@ -251,7 +252,11 @@ EOF
   if [ "$H3MD_QWEN_IMAGE" = "1" ]; then
     # Qwen Image 2.1 all-in-one edit: main path first, then the parts the workflow keeps bypassed
     # (ControlNet, AnyAngle, SeedVR2). VOSR2's DINOv2 file is fetched and converted by its node on first use.
-    echo "diffusion_models|qwen-image-2.1-UC-int8_convrot.safetensors|$HF/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-int8_convrot.safetensors|7256796840"
+    # Main model: the author's UC BF16 safetensors (the 2-step LoRA is tuned on BF16). It is public only as a
+    # BF16 GGUF; that is downloaded and turned into the safetensors after the downloads (weights copied byte for byte).
+    if [ ! -f "$COMFY/models/diffusion_models/$QWEN_UNET" ]; then
+      echo "h3md_tmp|qwen-image-2.1-UC-BF16.gguf|$HF/KasugaiSakura/Qwen-Image-2.1-Uncensored-Abenzerps-GGUF/resolve/main/qwen-image-2.1-UC-BF16.gguf|14230272800"
+    fi
     echo "text_encoders|qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors|$HF/craftingmod/Qwen3-VL-8B-Heretic-INT8/resolve/main/qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors|10979853342"
     echo "vae|qwen_image_2.1_vae_bf16.safetensors|$HF/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors|675509688"
     echo "loras|Qwqen21 2 step lora v1.5 pytorch_lora_weights_v1_5.safetensors|$HF/linoyts/Qwen-Image-2.1-DMD2-2steps/resolve/main/pytorch_lora_weights_v1_5.safetensors|67144520"
@@ -334,6 +339,8 @@ EOF
   done <<EOF
 $(manifest)
 EOF
+  # the GGUF -> safetensors conversion needs room for the converted copy too
+  if [ "$H3MD_QWEN_IMAGE" = "1" ] && [ ! -f "$COMFY/models/diffusion_models/$QWEN_UNET" ]; then need=$((need + 14230286176)); fi
   free=$(df -B1 --output=avail "$COMFY/models" 2>/dev/null | tail -1 | tr -d ' ')
   say "models: $total files, $((need / 1000000000)) GB still to download, $(( ${free:-0} / 1000000000 )) GB free on the volume"
   if [ -n "$free" ] && [ "$need" -gt "$free" ]; then
@@ -362,6 +369,21 @@ EOF
   done <<EOF
 $(manifest)
 EOF
+
+  # Qwen main model: BF16 GGUF -> BF16 safetensors (same file the author's workflow loads), then drop the GGUF.
+  src="$COMFY/models/h3md_tmp/qwen-image-2.1-UC-BF16.gguf"
+  if [ "$H3MD_QWEN_IMAGE" = "1" ] && [ ! -f "$COMFY/models/diffusion_models/$QWEN_UNET" ] && [ -f "$src" ]; then
+    say "converting the Qwen UC BF16 GGUF to $QWEN_UNET (about 1-2 minutes)"
+    mkdir -p "$COMFY/models/diffusion_models"
+    if curl -fsSL --retry 5 -o /tmp/gguf_bf16_to_safetensors.py "$SCRIPTS_RAW/tools/gguf_bf16_to_safetensors.py" </dev/null \
+       && python3 /tmp/gguf_bf16_to_safetensors.py "$src" "$COMFY/models/diffusion_models/$QWEN_UNET" >>"$LOG" 2>&1; then
+      rm -f "$src"; rmdir "$COMFY/models/h3md_tmp" 2>/dev/null
+      say "ok   diffusion_models/$QWEN_UNET"
+    else
+      say "ERROR: converting the Qwen model failed (see $LOG). Restart the pod to retry."
+      failed=$((failed + 1))
+    fi
+  fi
 
   if [ "$failed" = "0" ]; then
     say "ALL MODELS READY ($(du -sh "$COMFY/models" 2>/dev/null | cut -f1)). In ComfyUI press R (refresh) or reload the page, then open the workflow 'H3MD Director simple'."
