@@ -19,6 +19,8 @@
 #   H3MD_STYLE_LORAS   1 = optional LoRAs the Control Panel recommends (default: 1)
 #   H3MD_MOTION_COPY   1 = TARA motion-copy LoRA                   (default: 0)
 #   H3MD_FACE_REFINE   1 = SAM 3.1 for face refine                 (default: 0)
+#   H3MD_EXPRESSION    1 = H3MD Expression Studio + LivePortrait weights (default: 1)
+#   H3MD_QWEN_IMAGE    1 = Qwen Image 2.1 editing (large download)  (default: 0)
 #   H3MD_SKIP_MODELS   1 = install the nodes only                  (default: 0)
 #   COMFYUI_PASSWORD   ComfyUI login password, 12+ characters. Not set = one is made and
 #                      printed in this log.
@@ -33,6 +35,8 @@ LOG=/workspace/h3md-setup.log
 H3MD_REPO=https://github.com/1113800942/comfy-h3md-director
 H3MD_DIR_NAME=ComfyUI-H3MD-Director
 CLIPPROJ_REPO=https://github.com/nicolab28/ComfyUI-ClipProj
+EXPR_REPO=https://github.com/1113800942/ComfyUI-H3MD-Expression
+EXPR_DIR_NAME=ComfyUI-H3MD-Expression
 DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.6/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip
 
 H3MD_REF="${H3MD_REF:-main}"
@@ -41,6 +45,8 @@ H3MD_TEXT_ENCODER="${H3MD_TEXT_ENCODER:-32b}"
 H3MD_STYLE_LORAS="${H3MD_STYLE_LORAS:-1}"
 H3MD_MOTION_COPY="${H3MD_MOTION_COPY:-0}"
 H3MD_FACE_REFINE="${H3MD_FACE_REFINE:-0}"
+H3MD_EXPRESSION="${H3MD_EXPRESSION:-1}"
+H3MD_QWEN_IMAGE="${H3MD_QWEN_IMAGE:-0}"
 H3MD_SKIP_MODELS="${H3MD_SKIP_MODELS:-0}"
 
 HF=https://huggingface.co
@@ -104,8 +110,9 @@ install_pack() {  # install_pack <repo url> <folder name> [ref]
   fi
 }
 
-say "start - H3MD ref=$H3MD_REF text_encoder=$H3MD_TEXT_ENCODER style_loras=$H3MD_STYLE_LORAS motion_copy=$H3MD_MOTION_COPY face_refine=$H3MD_FACE_REFINE"
+say "start - H3MD ref=$H3MD_REF text_encoder=$H3MD_TEXT_ENCODER style_loras=$H3MD_STYLE_LORAS motion_copy=$H3MD_MOTION_COPY face_refine=$H3MD_FACE_REFINE expression=$H3MD_EXPRESSION qwen_image=$H3MD_QWEN_IMAGE"
 install_pack "$H3MD_REPO" "$H3MD_DIR_NAME" "$H3MD_REF"
+if [ "$H3MD_EXPRESSION" = "1" ]; then install_pack "$EXPR_REPO" "$EXPR_DIR_NAME"; fi
 case "$H3MD_TEXT_ENCODER" in
   4b|both) install_pack "$CLIPPROJ_REPO" "ComfyUI-ClipProj" ;;
 esac
@@ -113,6 +120,15 @@ esac
 # ---------------------------------------------------------------- 2. models
 # One line per file: <models subfolder>|<file name on disk>|<url>|<size in bytes>
 manifest() {
+  if [ "$H3MD_EXPRESSION" = "1" ]; then
+    # LivePortrait weights for H3MD Expression (~0.5 GB). Listed first so they are in place within seconds:
+    # the studio would otherwise fetch them itself on first use.
+    echo "liveportrait|appearance_feature_extractor.safetensors|$HF/Kijai/LivePortrait_safetensors/resolve/main/appearance_feature_extractor.safetensors|3361936"
+    echo "liveportrait|motion_extractor.safetensors|$HF/Kijai/LivePortrait_safetensors/resolve/main/motion_extractor.safetensors|112496256"
+    echo "liveportrait|warping_module.safetensors|$HF/Kijai/LivePortrait_safetensors/resolve/main/warping_module.safetensors|182158564"
+    echo "liveportrait|spade_generator.safetensors|$HF/Kijai/LivePortrait_safetensors/resolve/main/spade_generator.safetensors|221771768"
+    echo "liveportrait|stitching_retargeting_module.safetensors|$HF/Kijai/LivePortrait_safetensors/resolve/main/stitching_retargeting_module.safetensors|911836"
+  fi
   cat <<EOF
 diffusion_models|minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors|$HF/smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models/resolve/main/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors|20970379632
 vae|minimax_h3_video_vae_fp16.safetensors|$HF/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors|5207808496
@@ -149,6 +165,13 @@ EOF
   fi
 }
 
+# One line per example workflow: <node pack folder>|<file in its example_workflows>
+workflows() {
+  echo "$H3MD_DIR_NAME|H3MD Director simple.json"
+  echo "$H3MD_DIR_NAME|H3MD_Ref_Splice_0.6.2.json"
+  if [ "$H3MD_EXPRESSION" = "1" ]; then echo "$EXPR_DIR_NAME|H3MD_Expression.json"; fi
+}
+
 size_of() { stat -c %s "$1" 2>/dev/null || echo 0; }
 
 fetch() {  # fetch <url> <destination file>
@@ -166,7 +189,7 @@ fetch() {  # fetch <url> <destination file>
 }
 
 models_job() {
-  local i failed=0 total=0 need=0 sub name url size dst free
+  local i failed=0 total=0 need=0 sub name url size dst free pack wf src
 
   # Wait until /start.sh has put ComfyUI on the volume (first boot copies it).
   for i in $(seq 1 360); do [ -d "$COMFY/models" ] && break; sleep 5; done
@@ -175,12 +198,16 @@ models_job() {
     return 1
   fi
 
-  # Example workflow and demo plan (small, done first so they are there right away).
-  if [ -d "$COMFY/custom_nodes/$H3MD_DIR_NAME/example_workflows" ]; then
-    mkdir -p "$COMFY/user/default/workflows"
-    cp -n "$COMFY/custom_nodes/$H3MD_DIR_NAME/example_workflows/H3MD Director simple.json" \
-      "$COMFY/user/default/workflows/" 2>/dev/null || true
-  fi
+  # Example workflows and demo plan (small, done first so they are there right away).
+  mkdir -p "$COMFY/user/default/workflows"
+  while IFS='|' read -r pack wf; do
+    [ -n "$pack" ] || continue
+    src="$COMFY/custom_nodes/$pack/example_workflows/$wf"
+    if [ -f "$src" ]; then cp -n "$src" "$COMFY/user/default/workflows/" 2>/dev/null || true
+    else say "WARNING: example workflow not found: $pack/$wf"; fi
+  done <<EOF
+$(workflows)
+EOF
   mkdir -p "$COMFY/input"
   if [ ! -s "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" ]; then
     curl -fsSL --retry 5 -o "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" "$DEMO_PLAN_URL" </dev/null \
