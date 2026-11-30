@@ -14,7 +14,7 @@
 #
 # Switches (template environment variables):
 #   H3MD_REF           branch or tag of H3MD to install            (default: main)
-#   H3MD_UPDATE        1 = git pull H3MD on every start            (default: 0)
+#   H3MD_UPDATE        1 = update H3MD to the newest on every start (default: 1; 0 = keep the installed copy)
 #   H3MD_TEXT_ENCODER  32b | 4b | both                             (default: 32b)
 #   H3MD_STYLE_LORAS   1 = optional LoRAs the Control Panel recommends (default: 1)
 #   H3MD_MOTION_COPY   1 = TARA motion-copy LoRA                   (default: 0)
@@ -39,10 +39,10 @@ H3MD_DIR_NAME=ComfyUI-H3MD-Director
 CLIPPROJ_REPO=https://github.com/nicolab28/ComfyUI-ClipProj
 EXPR_REPO=https://github.com/1113800942/ComfyUI-H3MD-Expression
 EXPR_DIR_NAME=ComfyUI-H3MD-Expression
-DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.6/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip
+DEMO_PLAN_URL=https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.7/H3MD_demo_bluedress_seg1_v0.6.7_20261130_001.zip
 
 H3MD_REF="${H3MD_REF:-main}"
-H3MD_UPDATE="${H3MD_UPDATE:-0}"
+H3MD_UPDATE="${H3MD_UPDATE:-1}"
 H3MD_TEXT_ENCODER="${H3MD_TEXT_ENCODER:-32b}"
 H3MD_STYLE_LORAS="${H3MD_STYLE_LORAS:-1}"
 H3MD_MOTION_COPY="${H3MD_MOTION_COPY:-0}"
@@ -283,6 +283,7 @@ EOF
 # One line per example workflow: <node pack folder>|<file in its example_workflows>
 workflows() {
   echo "$H3MD_DIR_NAME|H3MD Director simple.json"
+  echo "$H3MD_DIR_NAME|H3MD Director Advance.json"
   echo "$H3MD_DIR_NAME|H3MD_Ref_Splice_0.6.2.json"
   if [ "$H3MD_EXPRESSION" = "1" ]; then echo "$EXPR_DIR_NAME|H3MD_Expression.json"; fi
 }
@@ -324,9 +325,9 @@ models_job() {
 $(workflows)
 EOF
   mkdir -p "$COMFY/input"
-  if [ ! -s "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" ]; then
-    curl -fsSL --retry 5 -o "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip" "$DEMO_PLAN_URL" </dev/null \
-      || { say "WARNING: could not download the demo plan"; rm -f "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip"; }
+  if [ ! -s "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.7_20261130_001.zip" ]; then
+    curl -fsSL --retry 5 -o "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.7_20261130_001.zip" "$DEMO_PLAN_URL" </dev/null \
+      || { say "WARNING: could not download the demo plan"; rm -f "$COMFY/input/H3MD_demo_bluedress_seg1_v0.6.7_20261130_001.zip"; }
   fi
 
   # PoseAtlas gallery pictures (the pack ships none; its own script fetches them from the public sources):

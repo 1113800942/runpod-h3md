@@ -26,7 +26,7 @@ No Runpod account yet? See **New to Runpod?** at the bottom first.
 ## First video
 
 1. In ComfyUI press **W** (Workflows) and open **H3MD Director simple**. A fresh ComfyUI starts on an empty canvas, so this step is needed.
-2. Download the demo plan to your computer: [H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip](https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.6/H3MD_demo_bluedress_seg1_v0.6.6_20261128_001.zip) (one 12 s shot with its picture and music).
+2. Download the demo plan to your computer: [H3MD_demo_bluedress_seg1_v0.6.7_20261130_001.zip](https://github.com/1113800942/comfy-h3md-director/releases/download/0.6.7/H3MD_demo_bluedress_seg1_v0.6.7_20261130_001.zip) (one 12 s shot with its picture and music).
 3. On the **H3MD Director** node click **Import plan...** -> pick the zip -> **Plan only** -> **Run**.
 
 **Plan only** puts the demo's shot, picture and music into the workflow you already have open. *Plan + all settings* opens the package's own copy of the same 0.6.6 workflow in a new tab; both work.
@@ -50,7 +50,7 @@ To write your own shots, use the prompt guide that ships with H3MD: `custom_node
 | `H3MD_FACE_REFINE` | `0` | `1` also downloads SAM 3.1 for face refine (the refine node pack is installed from the Extensions manager) |
 | `H3MD_EXPRESSION` | `1` | H3MD Expression Studio and its face models (0.5 GB) |
 | `H3MD_QWEN_IMAGE` | `0` | `1` adds the Qwen Image 2.1 all-in-one edit workflow: its 14 node packs and about 59 GB of models (the main model arrives as a BF16 GGUF and is turned into the BF16 safetensors the workflow loads), including the parts the workflow keeps switched off (ControlNet, AnyAngle, SeedVR2). Use a 200 GB volume. Style LoRAs are not included (the workflow skips missing ones) |
-| `H3MD_UPDATE` | `0` | `1` updates H3MD to the newest version on every start |
+| `H3MD_UPDATE` | `1` | updates H3MD to the newest version on every start; `0` keeps the installed copy |
 | `H3MD_REF` | `main` | H3MD branch or tag to install |
 | `HF_TOKEN` | - | Optional Hugging Face token |
 
